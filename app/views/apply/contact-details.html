@@ -36,7 +36,7 @@
             {% set lastNameErrors = (lastNameErrors.push(lastNameError), lastNameErrors) %}
           {% elseif error.href == '#email' %}
             {% set emailError = {
-              text: 'Enter email address',
+              text: 'Enter an email address',
               href: error.href
             } %}
             {% set errorList = (errorList.push(emailError), errorList) %}
