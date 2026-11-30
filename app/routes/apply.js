@@ -70,6 +70,13 @@ module.exports = router => {
 
   // Show vaccine types page
   router.get('/apply/vaccine-types', (req, res) => {
+    const data = req.session.data
+    const organisation = findOrganisationById(data, data.organisationId)
+    if (!organisation) {
+      res.redirect('/apply/start')
+      return
+    }
+
     const errors = []
 
     if (req.query.error === 'required') {
@@ -80,7 +87,8 @@ module.exports = router => {
     }
 
     res.render('apply/vaccine-types', {
-      errors
+      errors,
+      organisation
     })
   })
 
