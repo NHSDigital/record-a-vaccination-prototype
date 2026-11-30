@@ -20,13 +20,13 @@
   {% if canShowAppointments and data.scenario == "appts" %}
     {% set navigationItems = (navigationItems.push({
       href: "/clinics/appointments",
-      html: "Appointments <span class=\"nhsuk-tag app-tag--header nhsuk-u-margin-left-2\">New</span>",
+      html: "Appointments <span class=\"nhsuk-tag nhsuk-tag--blue nhsuk-u-margin-left-2\">New</span>",
       active: (currentSection == "appointments") or ((not currentSection) and (defaultMainSection == "appointments"))
     }), navigationItems) %}
   {% elif canShowAppointments and data.scenario != "clinics" %}
     {% set navigationItems = (navigationItems.push({
       href: "/appointments",
-      html: "Appointments <span class=\"nhsuk-tag app-tag--header nhsuk-u-margin-left-2\">New</span>",
+      html: "Appointments <span class=\"nhsuk-tag nhsuk-tag--blue nhsuk-u-margin-left-2\">New</span>",
       active: (currentSection == "appointments") or ((not currentSection) and (defaultMainSection == "appointments"))
     }), navigationItems) %}
   {% endif %}
