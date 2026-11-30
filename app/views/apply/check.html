@@ -21,7 +21,7 @@
         rows: [
           {
             key: {
-              text: "Pharmacy" if organisation.type == "Community pharmacy" else "GP practice"
+              text: "Pharmacy" if organisation.type == "Community pharmacy" else "GP surgery"
             },
             value: {
               html: organisation.name
@@ -41,7 +41,7 @@
               text: "Vaccinations"
             },
             value: {
-              html: (data.vaccineTypes | join("<br>")) if data.vaccineTypes else ""
+              html: (data.vaccineTypes | capitaliseFirstLetter | join("<br>")) if data.vaccineTypes else ""
             },
             actions: {
               items: [
