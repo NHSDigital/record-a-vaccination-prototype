@@ -54,8 +54,6 @@
 
       <h1 class="nhsuk-heading-l">{{ pageName }}</h1>
 
-      <p>Use your personal nhs.net email, not a shared inbox.</p>
-
       <form action="/apply/check" method="post" novalidate="true">
 
       {% set firstNameError = firstNameErrors | first %}
@@ -92,7 +90,7 @@
             "text": "Email address"
           },
           hint: {
-            text:"For example, joe.bloggs1@nhs.net"
+            text:"Use your personal nhs.net email, not a shared inbox. For example, joe.bloggs1@nhs.net"
           },
           "id": "email",
           "name": "email",
