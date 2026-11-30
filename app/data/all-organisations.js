@@ -1104,7 +1104,7 @@ module.exports = [
     address: "19-20 Beaumont Street, Oxford",
     town: "Oxfordshire",
     postcode: "OX1 2NA",
-    type: "GP practice"
+    type: "GP surgery"
   },
   {
     id: "FA002",
