@@ -19,7 +19,7 @@
 
         {% for error in errors %}
           {% if error.code == 'required' %}
-            {% set errorList = (errorList.push({text: 'Select vaccinations you want to record', href: error.href}), errorList) %}
+            {% set errorList = (errorList.push({text: 'Select the vaccinations you want to record', href: error.href}), errorList) %}
           {% endif %}
         {% endfor %}
 
