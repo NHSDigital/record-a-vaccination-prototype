@@ -32,14 +32,25 @@
 
         {% set items = [] %}
 
-        {% for vaccine in data.vaccines | sort(false, false, "name") %}
-          {% if vaccine.availableToAllSites %}
-            {% set items = (items.push({
-              text: (vaccine.name | capitaliseFirstLetter),
-              value: vaccine.name
-            }), items) %}
-          {% endif %}
-        {% endfor %}
+        {% if organisation.type == "GP surgery" %}
+          {% for vaccine in data.vaccines | sort(false, false, "name") %}
+            {% if vaccine.availableToGpSurgeries %}
+              {% set items = (items.push({
+                text: (vaccine.name | capitaliseFirstLetter),
+                value: vaccine.name
+              }), items) %}
+            {% endif %}
+          {% endfor %}
+        {% elif organisation.type == "Community pharmacy" %}
+          {% for vaccine in data.vaccines | sort(false, false, "name") %}
+            {% if vaccine.availableToAllSites %}
+              {% set items = (items.push({
+                text: (vaccine.name | capitaliseFirstLetter),
+                value: vaccine.name
+              }), items) %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
 
         {{ checkboxes({
           idPrefix: "vaccine-types",
