@@ -163,7 +163,7 @@ module.exports = [
       nhsNumber: "9917425141",
       firstName: "Emma",
       lastName: "Blue",
-      dateOfBirth: "1973-01-23",
+      dateOfBirth: "1960-01-23",
       contactDetails: {
         mobile: "07700900078",
         email: "emma.blue123@nhs.net"
