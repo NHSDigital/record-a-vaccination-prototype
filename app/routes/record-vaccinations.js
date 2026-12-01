@@ -1022,7 +1022,9 @@ module.exports = router => {
 
     const vaccine = data.vaccineStock.find(function(batch) {
       return (batch.vaccineProduct === data.vaccineProduct) &&
-        (batch.vaccine === data.vaccine)
+        (batch.vaccine === data.vaccine) &&
+        (batch.organisationId === data.currentOrganisationId) &&
+        (batch.siteId === data.siteId)
     }) || {}
 
     const dateToday = new Date()
@@ -1093,7 +1095,9 @@ module.exports = router => {
 
     const vaccineOptions = data.vaccineStock.find(function(batch) {
       return (batch.vaccineProduct === data.vaccineProduct) &&
-        (batch.vaccine === data.vaccine)
+        (batch.vaccine === data.vaccine) &&
+        (batch.organisationId === data.currentOrganisationId) &&
+        (batch.siteId === data.siteId)
     })
     if (!vaccineOptions) { res.redirect('/record-vaccinations'); return }
 
