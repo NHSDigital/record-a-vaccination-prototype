@@ -37,6 +37,49 @@ function isFromTodaysAppointment(data) {
   return appointment?.date === 'today'
 }
 
+function isFluVaccine(vaccine) {
+  return vaccine === "flu" || vaccine === "flu (London service)"
+}
+
+function isPatientUnderNine(data) {
+  let birthDate
+
+  if (typeof data.dateOfBirth === "string") {
+    birthDate = new Date(`${data.dateOfBirth}T12:00:00`)
+  } else if (data.dateOfBirth) {
+    birthDate = dateFromYearMonthDay(
+      data.dateOfBirth.year,
+      data.dateOfBirth.month,
+      data.dateOfBirth.day
+    )
+  }
+
+  if (!birthDate || Number.isNaN(birthDate.getTime())) {
+    return false
+  }
+
+  let referenceDate = new Date()
+  if (data.vaccinationToday === "no" && data.vaccinationDate) {
+    referenceDate = dateFromYearMonthDay(
+      data.vaccinationDate.year,
+      data.vaccinationDate.month,
+      data.vaccinationDate.day
+    ) || referenceDate
+  }
+
+  birthDate.setHours(12, 0, 0, 0)
+  referenceDate.setHours(12, 0, 0, 0)
+
+  const ninthBirthday = new Date(
+    birthDate.getFullYear() + 9,
+    birthDate.getMonth(),
+    birthDate.getDate(),
+    12
+  )
+
+  return referenceDate < ninthBirthday
+}
+
 
 module.exports = router => {
 
@@ -684,6 +727,7 @@ module.exports = router => {
     const data = req.session.data
     const from = req.query.from
     const eligibility = data.eligibility
+    const doseRequired = isFluVaccine(data.vaccine) && isPatientUnderNine(data)
     let errors = []
 
     if (req.query.showErrors === "yes") {
@@ -697,7 +741,8 @@ module.exports = router => {
 
     res.render('record-vaccinations/eligibility', {
       errors,
-      from
+      from,
+      doseRequired
     })
   })
 
@@ -1058,9 +1103,13 @@ module.exports = router => {
       redirectPath = "/record-vaccinations/add-batch"
     } else if (!vaccineBatch) {
       redirectPath = "/record-vaccinations/batch?showError=yes"
-    } else if (["COVID-19", "RSV", "pertussis", "MenACWY"].includes(data.vaccine)) {
+    } else if (isFluVaccine(data.vaccine) && isPatientUnderNine(data)) {
+      data.vaccineDose = ""
+      redirectPath = "/record-vaccinations/dose"
+    } else if (["COVID-19", "RSV", "pertussis", "MenACWY"].includes(data.vaccine) || isFluVaccine(data.vaccine)) {
+      data.vaccineDose = ""
       redirectPath = "/record-vaccinations/eligibility"
-    } else if (["6-in-1", "flu", "flu (London service)", "MenB", "MMRV", "pneumococcal", "HPV", "MMR", "Td/IPV", "shingles"].includes(data.vaccine)) {
+    } else if (["6-in-1", "MenB", "MMRV", "pneumococcal", "HPV", "MMR", "Td/IPV", "shingles"].includes(data.vaccine)) {
       data.showError = "no"
       redirectPath = "/record-vaccinations/dose"
     } else if (data.repeatVaccination === "yes") {
@@ -1130,9 +1179,10 @@ module.exports = router => {
 
     if (data.newBatchNumber === '' || data.newBatchExpiryDate?.day === '' || data.newBatchExpiryDate?.month === '' || data.newBatchExpiryDate?.year === '') {
       nextPage = "/record-vaccinations/add-batch?showErrors=yes"
-    } else if (["flu", "flu (London service)", "pneumococcal"].includes(data.vaccine)) {
+    } else if (isFluVaccine(data.vaccine) && isPatientUnderNine(data)) {
       nextPage = "/record-vaccinations/dose"
-    } else if (["COVID-19", "flu", "flu (London service)", "RSV", "pertussis", "pneumococcal"].includes(data.vaccine)) {
+    } else if (isFluVaccine(data.vaccine) || ["COVID-19", "RSV", "pertussis", "pneumococcal"].includes(data.vaccine)) {
+      data.vaccineDose = ""
       nextPage = "/record-vaccinations/eligibility"
     } else {
       nextPage = "/record-vaccinations/patient"
