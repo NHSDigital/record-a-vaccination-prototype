@@ -31,7 +31,7 @@ module.exports = router => {
       })
     }
 
-    const pharmacies = data.allOrganisations.sort(sortByNameThenPostcode()).filter((organisation) => organisation.type === "Community pharmacy" || organisation.type === "GP surgery")
+    const pharmacies = data.allOrganisations.sort(sortByNameThenPostcode()).filter((organisation) => organisation.type === "Community pharmacy" || organisation.type === "Prescribing cost centre")
 
     res.render('apply/start', {
       pharmacies,
