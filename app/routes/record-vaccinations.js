@@ -1060,7 +1060,7 @@ module.exports = router => {
       redirectPath = "/record-vaccinations/batch?showError=yes"
     } else if (["COVID-19", "RSV", "pertussis", "MenACWY"].includes(data.vaccine)) {
       redirectPath = "/record-vaccinations/eligibility"
-    } else if (["6-in-1", "flu", "flu (London service)", "MenB", "MMRV", "pneumococcal", "HPV", "MMR", "Td/IPV", "shingles"].includes(data.vaccine)) {
+    } else if (["6-in-1", "flu", "flu (London service)", "MenB", "MenACWY", "MMRV", "pneumococcal", "HPV", "MMR", "Td/IPV", "shingles"].includes(data.vaccine)) {
       data.showError = "no"
       redirectPath = "/record-vaccinations/dose"
     } else if (data.repeatVaccination === "yes") {
