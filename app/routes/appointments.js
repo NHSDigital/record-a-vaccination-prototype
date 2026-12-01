@@ -63,11 +63,39 @@ module.exports = (router) => {
       appointments = appointments.filter((appointment) => appointment.date === currentDay)
     }
 
-    const scheduledAppointments = appointments.filter((appointment) => !appointment.cancelled && (appointment.vaccinationIds || []).length === 0)
+    appointments = appointments.map((appointment) => {
+      const recordedVaccines = (appointment.vaccinationIds || [])
+        .map((vaccinationId) => data.vaccinationsRecorded.find((vaccination) => vaccination.id === vaccinationId)?.vaccine)
+        .filter((vaccine) => typeof vaccine === 'string')
+      const remainingRecordedVaccines = [...recordedVaccines]
+      const completedVaccinations = []
+      const remainingVaccinations = []
+
+      for (const bookedVaccine of appointment.vaccinations || []) {
+        const recordedVaccineIndex = remainingRecordedVaccines.findIndex(
+          (recordedVaccine) => recordedVaccine.toLowerCase() === bookedVaccine.toLowerCase()
+        )
+
+        if (recordedVaccineIndex === -1) {
+          remainingVaccinations.push(bookedVaccine)
+        } else {
+          completedVaccinations.push(bookedVaccine)
+          remainingRecordedVaccines.splice(recordedVaccineIndex, 1)
+        }
+      }
+
+      return {
+        ...appointment,
+        completedVaccinations,
+        remainingVaccinations
+      }
+    })
+
+    const scheduledAppointments = appointments.filter((appointment) => !appointment.cancelled && appointment.remainingVaccinations.length > 0)
 
     const cancelledAppointments = appointments.filter((appointment) => appointment.cancelled)
 
-    const completedAppointments = appointments.filter((appointment) => (appointment.vaccinationIds || []).length > 0)
+    const completedAppointments = appointments.filter((appointment) => appointment.completedVaccinations.length > 0)
 
     let vaccinators = []
 

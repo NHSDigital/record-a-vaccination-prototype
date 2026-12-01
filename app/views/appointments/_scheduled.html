@@ -35,7 +35,7 @@
         <td class="nhsuk-table__cell">
           <span class="nhsuk-table-responsive__heading">Vaccines booked</span>
           <ul class="nhsuk-list">
-            {% for vaccination in appointment.vaccinations %}
+            {% for vaccination in appointment.remainingVaccinations %}
               <li class="nhsuk-u-margin-bottom-0">{{ vaccination }}</li>
             {% endfor %}
           </ul>
