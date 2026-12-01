@@ -32,7 +32,7 @@
 
         {% set items = [] %}
 
-        {% if organisation.type == "GP surgery" %}
+        {% if organisation.type == "Prescribing cost centre" %}
           {% for vaccine in data.vaccines | sort(false, false, "name") %}
             {% if vaccine.availableToGpSurgeries %}
               {% set items = (items.push({
