@@ -44,7 +44,10 @@
           {% endif %}
         {% endif %}
       {% endfor %}
+<p>By entering your details here, you will become the initial lead administrator for your organisation.</p>
 
+<p>Once you have access to RAVS, you will be able to add more users.</p>
+      
       {% if (errorList | length) > 0 %}
         {{ errorSummary({
           titleText: "There is a problem",
@@ -90,7 +93,7 @@
             "text": "Email address"
           },
           hint: {
-            text:"Use your personal nhs.net email, not a shared inbox. For example, joe.bloggs1@nhs.net"
+            text:"Use your personal nhs.net email, not a shared inbox
           },
           "id": "email",
           "name": "email",
