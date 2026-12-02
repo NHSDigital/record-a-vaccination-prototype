@@ -63,11 +63,11 @@
           ] %}
         {% elif data.vaccine == "Td/IPV" %}
           {% set doseOptions = [
+            "Teenage booster",
             "1st dose",
             "2nd dose",
             "3rd dose",
-            "1st booster",
-            "2nd booster (teenage booster)" 
+            "Booster dose"
           ] %}
         {% elif data.vaccine == "MMRV" %}
           {% set doseOptions = [
@@ -108,6 +108,12 @@
             checked: (data.vaccineDose == option)
           }), items) %}
 
+          {% if data.vaccine == "Td/IPV" and option == "Teenage booster" %}
+            {% set items = (items.push({
+              divider: "or"
+            }), items) %}
+          {% endif %}
+
         {% endfor %}
 
         {# Set custom hint text for each vaccine #}
@@ -116,8 +122,8 @@
           {% set radiosHint = "Only select 2nd dose if the child is in an at-risk group and had their 1st ever dose earlier this season" %}
         {% elif data.vaccine == "HPV" %}
           {% set radiosHint = "Most people aged 24 and under only need a 1st dose of the HPV vaccine" %}
-        {% elif data.vaccine == "Td/IPV" %}
-          {% set radiosHint = "The Td/IPV vaccine is most often given to teenagers in school year 9 as the 2nd booster dose of the tetanus, diphtheria and polio vaccines" %}
+        {# {% elif data.vaccine == "Td/IPV" %}
+          {% set radiosHint = "The Td/IPV vaccine is most often given to teenagers in school year 9 as the 2nd booster dose of the tetanus, diphtheria and polio vaccines" %} #}
         {% elif data.vaccine == "pneumococcal" %}
           {% set radiosHint = "Most people aged 65 and over only need a 1st dose of the pneumococcal vaccine" %}
         {% elif data.vaccine == "MMRV" %}
