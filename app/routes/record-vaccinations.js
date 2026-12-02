@@ -1110,7 +1110,7 @@ module.exports = router => {
     } else if (isFluVaccine(data.vaccine) && isPatientUnderNine(data)) {
       data.vaccineDose = ""
       redirectPath = "/record-vaccinations/dose"
-    } else if (["COVID-19", "RSV", "pertussis", "MenACWY"].includes(data.vaccine) || isFluVaccine(data.vaccine)) {
+    } else if (["COVID-19", "RSV", "pertussis"].includes(data.vaccine) || isFluVaccine(data.vaccine)) {
       data.vaccineDose = ""
       redirectPath = "/record-vaccinations/eligibility"
     } else if (["6-in-1", "MenB", "MMRV", "pneumococcal", "HPV", "MMR", "Td/IPV", "shingles"].includes(data.vaccine)) {
