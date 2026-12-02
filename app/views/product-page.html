@@ -59,28 +59,50 @@
     </div>
 
     <div class="nhsuk-width-container">
-      <div class="nhsuk-main-wrapper">
+      <div class="nhsuk-main-wrapper nhsuk-u-padding-bottom-4">
 
-        <h2 class="nhsuk-heading-l nhsuk-u-margin-bottom-5">Getting started</h2>
+        <h2 class="nhsuk-heading-l nhsuk-u-margin-bottom-5">Get access</h2>
 
         <div class="nhsuk-grid-row">
-          <div class="nhsuk-grid-column-one-half">
+          <div class="nhsuk-grid-column-two-thirds">
 
             <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">GPs</h3>
-            <p>GPs can use the service for NHS flu and COVID-19 vaccinations. <a href="https://forms.cloud.microsoft/Pages/DesignPageV2.aspx?subpage=design&token=ff57ce0e361147409de58f5793da42e5&id=slTDN7CF9UeyIge0jXdO42hTfrE4rUlAmWwKd-ITl09UOTVST0xKNko3NlgxWU05SFVRREdKNlpKVS4u">Apply for a RAVS account</a>.</p>
-
-          </div>
-
-          <div class="nhsuk-grid-column-one-half">
+            <p>GPs can use the service for NHS flu and COVID-19 vaccinations.</p>
 
             <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Pharmacies</h3>
-            <p>Pharmacies must use the service for all NHS vaccinations. <a href="https://forms.cloud.microsoft/Pages/DesignPageV2.aspx?subpage=design&token=ff57ce0e361147409de58f5793da42e5&id=slTDN7CF9UeyIge0jXdO42hTfrE4rUlAmWwKd-ITl09UOTVST0xKNko3NlgxWU05SFVRREdKNlpKVS4u">Apply for a RAVS account</a>.</p>
+            <p>Pharmacies must use the service for all NHS vaccinations.</p>
+
+            <br>
+
+            {{ actionLink({
+              text: "Apply for a RAVS account",
+              href: "/apply/start"
+            }) }}
 
           </div>
         </div>
 
       </div>
     </div>
+
+    {# <div class="nhsuk-width-container">
+      <div class="nhsuk-main-wrapper">
+
+        <h2 class="nhsuk-heading-l nhsuk-u-margin-bottom-5">GPs and pharmacies</h2>
+
+        <div class="nhsuk-grid-row">
+          <div class="nhsuk-grid-column-two-thirds">
+
+            <p>GPs can use the service for NHS flu and COVID-19 vaccinations.</p>
+
+            <p>Pharmacies must use the service for all NHS vaccinations.</p>
+            
+          </div>
+
+        </div>
+
+      </div>
+    </div> #}
 
     <div class="app-section--white">
       <div class="nhsuk-width-container">
