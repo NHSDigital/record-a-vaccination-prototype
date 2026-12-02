@@ -71,10 +71,11 @@
   "In an at-risk group"
 ] %}
 
-{% set MenACWYEligibilityOptions = [
+{# Not in use #}
+{# {% set MenACWYEligibilityOptions = [
   "Based on age",
   "In an at-risk group"
-] %}
+] %} #}
 
 {% set MenBEligibilityOptions = [
   "Based on age",
@@ -136,8 +137,9 @@
           {% set eligibilityOptions = 3in1EligibilityOptions %}
         {% elif data.vaccine == "HPV" %}
           {% set eligibilityOptions = HPVEligibilityOptions %}
-        {% elif data.vaccine == "MenACWY" %}
-          {% set eligibilityOptions = MenACWYEligibilityOptions %}
+        {# MenACWY eligibility not in use #}
+        {# {% elif data.vaccine == "MenACWY" %}
+          {% set eligibilityOptions = MenACWYEligibilityOptions %} #}
         {% elif data.vaccine == "MenB" %}
           {% set eligibilityOptions = MenBEligibilityOptions %}
         {% elif data.vaccine == "shingles" %}
