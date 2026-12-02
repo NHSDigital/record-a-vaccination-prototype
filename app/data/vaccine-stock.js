@@ -406,6 +406,11 @@ module.exports = [
         id: "325325",
         batchNumber: "ANEUEC-91",
         expiryDate: "2027-11-23"
+      },
+      {
+        id: "FA424-RSV-B2",
+        batchNumber: "AB-FA-130",
+        expiryDate: "2027-12-15"
       }
     ]
   },
@@ -434,6 +439,62 @@ module.exports = [
         id: "82725252",
         batchNumber: "AB-255",
         expiryDate: "2027-01-22"
+      }
+    ]
+  },
+  {
+    id: "FA424-HPV",
+    vaccine: "HPV",
+    vaccineProduct: "Gardasil 9",
+    organisationId: "FA424", // Pickfords Pharmacy
+    siteId: "FA424X", // Pickfords Pharmacy
+    batches: [
+      {
+        id: "FA424-HPV-B1",
+        batchNumber: "G9-FA-271",
+        expiryDate: "2027-10-31"
+      }
+    ]
+  },
+  {
+    id: "FA424-TDIPV",
+    vaccine: "Td/IPV",
+    vaccineProduct: "Revaxis",
+    organisationId: "FA424", // Pickfords Pharmacy
+    siteId: "FA424X", // Pickfords Pharmacy
+    batches: [
+      {
+        id: "FA424-TDIPV-B1",
+        batchNumber: "RVX-FA-127",
+        expiryDate: "2027-09-30"
+      }
+    ]
+  },
+  {
+    id: "FA424-MENACWY",
+    vaccine: "MenACWY",
+    vaccineProduct: "MenQuadfi",
+    organisationId: "FA424", // Pickfords Pharmacy
+    siteId: "FA424X", // Pickfords Pharmacy
+    batches: [
+      {
+        id: "FA424-MENACWY-B1",
+        batchNumber: "MQ-FA-128",
+        expiryDate: "2027-08-31"
+      }
+    ]
+  },
+  {
+    id: "FA424-MMR",
+    vaccine: "MMR",
+    vaccineProduct: "MMRVaXPro",
+    organisationId: "FA424", // Pickfords Pharmacy
+    siteId: "FA424X", // Pickfords Pharmacy
+    batches: [
+      {
+        id: "FA424-MMR-B1",
+        batchNumber: "MMR-FA-129",
+        expiryDate: "2027-07-31"
       }
     ]
   },
