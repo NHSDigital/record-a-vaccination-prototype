@@ -32,6 +32,19 @@
 
         {% set items = [] %}
 
+        {% set items = (items.push({
+          text: "All vaccines",
+          value: "all",
+          attributes: {
+            "data-module": "app-checkbox-select-all",
+            "data-select-all": "true"
+          }
+        }), items) %}
+
+        {% set items = (items.push({
+          divider: "or"
+        }), items) %}
+
         {% if organisation.type == "Prescribing cost centre" %}
           {% for vaccine in data.vaccines | sort(false, false, "name") %}
             {% if vaccine.availableToGpSurgeries %}
