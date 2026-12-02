@@ -26,7 +26,14 @@
 
       <h2 class="nhsuk-heading-s">Vaccination details</h2>
 
-      <p>((VaccinationsList))</p>
+      {% set vaccineNames = [] %}
+      {% for vaccineType in data.vaccineTypes | asArray %}
+        {% if vaccineType != "all" %}
+          {% set vaccineNames = (vaccineNames.push(vaccineType | capitaliseFirstLetter), vaccineNames) %}
+        {% endif %}
+      {% endfor %}
+
+      <p>{{ (vaccineNames | join(", ")) if vaccineNames | length else "((VaccinationsList))" }}</p>
 
       <h2 class="nhsuk-heading-s">Applicant details</h2>
 
