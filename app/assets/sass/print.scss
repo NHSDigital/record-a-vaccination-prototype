@@ -108,7 +108,8 @@
   }
 
   table.nhsuk-table-responsive thead::before,
-  table.nhsuk-table-responsive thead::after {
+  table.nhsuk-table-responsive thead::after,
+  .nhsuk-table-responsive__heading {
     content: none !important;
     display: none !important;
   }
