@@ -53,12 +53,16 @@ module.exports = function () {
       .map(({ record }) => record)
   }
 
-  filters.capitaliseFirstLetter = function(string) {
-    if (string) {
-      return string.charAt(0) .toUpperCase() + string.slice(1)
-    } else {
-      return null
+  filters.capitaliseFirstLetter = function(value) {
+    if (Array.isArray(value)) {
+      return value.map(filters.capitaliseFirstLetter)
     }
+
+    if (value) {
+      return value.charAt(0).toUpperCase() + value.slice(1)
+    }
+
+    return null
   }
 
   /**

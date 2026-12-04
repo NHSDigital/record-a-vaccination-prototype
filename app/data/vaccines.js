@@ -2,6 +2,7 @@ module.exports = [
   {
     name: "COVID-19",
     availableToAllSites: true,
+    availableToGpSurgeries: true,
     products: [
       {
         name: "Bimervax LP.8.1",
@@ -24,6 +25,7 @@ module.exports = [
   {
     name: "flu",
     availableToAllSites: true,
+    availableToGpSurgeries: true,
     products: [
       {
         name: "Adjuvanted Trivalent Influenza Vaccine (aTIV)",
@@ -82,6 +84,7 @@ module.exports = [
   },
   {
     name: "pertussis",
+    availableToGpSurgeries: true,
     products: [
       {
         name: "Adacel vaccine",
@@ -100,6 +103,7 @@ module.exports = [
   {
     name: "MMR",
     availableToAllSites: true,
+    availableToGpSurgeries: true,
     products: [
       {
         name: "MMRVaXPro",
@@ -113,6 +117,7 @@ module.exports = [
   },
   {
     name: "pneumococcal",
+    availableToGpSurgeries: true,
     products: [
       {
         name: "Pneumovax",
@@ -130,6 +135,7 @@ module.exports = [
   },
   {
     name: "RSV",
+    availableToGpSurgeries: true,
     products: [
       {
         name: "Abrysvo",
@@ -148,6 +154,7 @@ module.exports = [
   },
   {
     name: "MMRV",
+    availableToGpSurgeries: true,
     products: [
       {
         name: "Priorix-Tetra",
@@ -162,6 +169,7 @@ module.exports = [
   {
     name: "HPV",
     availableToAllSites: true,
+    availableToGpSurgeries: true,
     products: [
       {
         name: "Gardasil 9",
@@ -197,6 +205,7 @@ module.exports = [
   {
     name: "MenB",
     availableToAllSites: true,
+    availableToGpSurgeries: true,
     products: [
       {
         name: "Bexsero",
@@ -233,6 +242,7 @@ module.exports = [
   {
     name: "Td/IPV",
     availableToAllSites: true,
+    availableToGpSurgeries: true,
     products: [
       {
         name: "Revaxis",
@@ -243,6 +253,7 @@ module.exports = [
   {
     name: "MenACWY",
     availableToAllSites: true,
+    availableToGpSurgeries: true,
     products: [
       {
         name: "MenQuadfi",
@@ -261,6 +272,7 @@ module.exports = [
   },
   {
     name: "shingles",
+    availableToGpSurgeries: true,
     products: [
       {
         name: "Shingrix",

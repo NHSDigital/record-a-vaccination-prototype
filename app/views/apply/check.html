@@ -2,7 +2,6 @@
 
 {% set pageName = "Check your answers" %}
 
-
 {% block beforeContent %}
   {{ backLink({
     href: "/apply/contact-details",
@@ -10,18 +9,23 @@
   }) }}
 {% endblock %}
 
-
-
 {% block content %}
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-two-thirds">
       <h1 class="nhsuk-heading-l">{{ pageName }}</h1>
 
+      {% set vaccineNames = [] %}
+      {% for vaccineType in data.vaccineTypes | asArray %}
+        {% if vaccineType != "all" %}
+          {% set vaccineNames = (vaccineNames.push(vaccineType | capitaliseFirstLetter), vaccineNames) %}
+        {% endif %}
+      {% endfor %}
+
       {{ summaryList({
         rows: [
           {
             key: {
-              text: "Pharmacy"
+              text: "Organisation"
             },
             value: {
               html: organisation.name
@@ -41,7 +45,7 @@
               text: "Vaccinations"
             },
             value: {
-              html: (data.vaccineTypes | join("<br>")) if data.vaccineTypes else ""
+              html: vaccineNames | join("<br>")
             },
             actions: {
               items: [
@@ -92,7 +96,7 @@
 
       <form action="/apply/answer-check" method="post">
         {{ button({
-          text: "Confirm"
+          text: "Confirm and send"
         }) }}
       </form>
 

@@ -30,9 +30,9 @@
       {% endif %}
 
       {% set addressHtml %}
-        {{ organisation.address.line1 }}<br>
-        {{ organisation.address.town }}<br>
-        {{ organisation.address.postcode }}
+        {{ organisation.address }}<br>
+        {{ organisation.town }}<br>
+        {{ organisation.postcode }}
       {% endset %}
 
       {{ summaryList({
