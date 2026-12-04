@@ -16,11 +16,18 @@
 
               <p>Used by community pharmacies, NHS trusts and GPs.</p>
 
-              {{ button({
-                text: "Log in",
-                href: "/auth/log-in",
+              <div class="nhsuk-button-group">
+
+                {{ button({
+                text: "Apply for an account",
+                href: "/apply/start",
                 classes: "nhsuk-button--reverse"
               }) }}
+
+                <p>or <a href="#" class="nhsuk-link nhsuk-u-font-weight-bold">Log in</a>
+                </p>
+
+              </div>
 
             </div>
           </div>
@@ -59,24 +66,30 @@
     </div>
 
     <div class="nhsuk-width-container">
-      <div class="nhsuk-main-wrapper">
+      <div class="nhsuk-main-wrapper nhsuk-u-padding-top-6 nhsuk-u-padding-bottom-1">
 
-        <h2 class="nhsuk-heading-l nhsuk-u-margin-bottom-5">Getting started</h2>
+        <h2 class="nhuk-heading-l nhsuk-u-margin-bottom-6">How it works</h2>
 
         <div class="nhsuk-grid-row">
-          <div class="nhsuk-grid-column-one-half">
 
-            <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">GPs</h3>
-            <p>GPs can use the service for NHS vaccinations, including COVID-19, flu, RSV and pneumococcal. If you want to sign up or have questions, <a href="mailto:england.vdscentralonboardingsupportteam@nhs.net">email our onboarding team</a>.</p>
-
+          <div class="nhsuk-grid-column-one-third nhsuk-u-margin-bottom-7">
+            <img class="nhsuk-image__img ravs-u-max-width nhsuk-u-padding-bottom-4 nhsuk-u-padding-right-8" src="/assets/images/record-vaccinations.png" alt="A laptop with a vaccine vial next to it.">
+            <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Record vaccinations easily</h3>
+            <p class="nhsuk-body ravs-u-text-wrap-balance">The recording journey includes shortcuts for co-administration and multiple vaccinations.</p>
           </div>
 
-          <div class="nhsuk-grid-column-one-half">
-
-            <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Pharmacies</h3>
-            <p>Pharmacies must use the service for all NHS vaccinations. <a href="/apply/start">Sign up for your pharmacy</a>.</p>
-
+          <div class="nhsuk-grid-column-one-third nhsuk-u-margin-bottom-7">
+            <img class="nhsuk-image__img ravs-u-max-width nhsuk-u-padding-bottom-4 nhsuk-u-padding-right-8" src="/assets/images/track-performance.png" alt="Screen showing vaccination data for today, past 7 days and month so far, plus create a report link.">
+            <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Track performance</h3>
+            <p class="nhsuk-body ravs-u-text-wrap-balance">You can see how many vaccines you have given and download the data you need for reporting.</p>
           </div>
+
+          <div class="nhsuk-grid-column-one-third nhsuk-u-margin-bottom-7">
+            <img class="nhsuk-image__img ravs-u-max-width nhsuk-u-padding-bottom-4 nhsuk-u-padding-right-8" src="/assets/images/get-paid.png" alt="Diagram showing that Record a vaccination links to Manage your service, which links to a pound sign.">
+            <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Get paid</h3>
+            <p class="nhsuk-body ravs-u-text-wrap-balance">Claims for flu and COVID-19 vaccinations are sent automatically to NHSBSA and GP systems.</p>
+          </div>
+
         </div>
 
       </div>
@@ -84,30 +97,27 @@
 
     <div class="app-section--white">
       <div class="nhsuk-width-container">
-        <div class="nhsuk-main-wrapper nhsuk-u-padding-top-6 nhsuk-u-padding-bottom-1">
+        <div class="nhsuk-main-wrapper nhsuk-u-padding-bottom-4">
 
-          <h2 class="nhuk-heading-l nhsuk-u-margin-bottom-6">How it works</h2>
+          <h2 class="nhsuk-heading-l nhsuk-u-margin-bottom-5">Who can use it</h2>
 
           <div class="nhsuk-grid-row">
+            <div class="nhsuk-grid-column-one-half">
 
-            <div class="nhsuk-grid-column-one-third nhsuk-u-margin-bottom-7">
-              <img class="nhsuk-image__img ravs-u-max-width nhsuk-u-padding-bottom-4 nhsuk-u-padding-right-8" src="/assets/images/record-vaccinations.png" alt="A laptop with a vaccine vial next to it.">
-              <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Record vaccinations easily</h3>
-              <p class="nhsuk-body ravs-u-text-wrap-balance">The recording journey includes shortcuts for co-administration and multiple vaccinations.</p>
+              <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">GP surgeries</h3>
+              <p>GP surgeries can use RAVS for NHS COVID-19 and flu vaccinations.</p>
+
+              <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Pharmacies</h3>
+              <p>Pharmacies must use RAVS for all NHS vaccinations.</p>
+
             </div>
 
-            <div class="nhsuk-grid-column-one-third nhsuk-u-margin-bottom-7">
-              <img class="nhsuk-image__img ravs-u-max-width nhsuk-u-padding-bottom-4 nhsuk-u-padding-right-8" src="/assets/images/track-performance.png" alt="Screen showing vaccination data for today, past 7 days and month so far, plus create a report link.">
-              <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Track performance</h3>
-              <p class="nhsuk-body ravs-u-text-wrap-balance">You can see how many vaccines you have given and download the data you need for reporting.</p>
-            </div>
+            <div class="nhsuk-grid-column-one-half">
 
-            <div class="nhsuk-grid-column-one-third nhsuk-u-margin-bottom-7">
-              <img class="nhsuk-image__img ravs-u-max-width nhsuk-u-padding-bottom-4 nhsuk-u-padding-right-8" src="/assets/images/get-paid.png" alt="Diagram showing that Record a vaccination links to Manage your service, which links to a pound sign.">
-              <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Get paid</h3>
-              <p class="nhsuk-body ravs-u-text-wrap-balance">Claims for flu and COVID-19 vaccinations are sent automatically to NHSBSA and GP systems.</p>
-            </div>
+              <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">NHS trusts</h3>
+              <p>NHS trusts can use RAVS for a range of NHS vaccinations, as agreed with their Regional Vaccination Operations Centre (RVOC).</p>
 
+            </div>
           </div>
 
         </div>
@@ -153,7 +163,7 @@
             <div class="nhsuk-grid-column-one-third">
               <div class="nhsuk-u-font-size-19 nhsuk-u-margin-top-2 nhsuk-u-padding-bottom-4">
                 More than<br>
-                <span class="nhsuk-u-font-size-36 nhsuk-u-font-weight-bold">10 million</span><br>
+                <span class="nhsuk-u-font-size-36 nhsuk-u-font-weight-bold">12 million</span><br>
                  vaccinations recorded
               </div>
             </div>
