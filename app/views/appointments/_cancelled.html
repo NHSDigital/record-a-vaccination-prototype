@@ -14,35 +14,51 @@
 
   {% for appointment in cancelledAppointments %}
     <tr class="nhsuk-table__row" role="row">
-      <td class="nhsuk-table__cell" data-value="{{ appointment.time }}">{{ appointment.time }}am</td>
+      <td class="nhsuk-table__cell" data-value="{{ appointment.time }}">
+        <span class="nhsuk-table-responsive__heading">Time</span>
+        {{ appointment.time | govukTime }}
+      </td>
       <td class="nhsuk-table__cell">
+        <span class="nhsuk-table-responsive__heading">Name and NHS number</span>
         {{ appointment.patient.firstName }}
         {{ appointment.patient.lastName }}
         <div class="nhsuk-u-secondary-text-colour">{{ appointment.patient.nhsNumber | formatNhsNumber }}</div>
       </td>
       <td class="nhsuk-table__cell">
+        <span class="nhsuk-table-responsive__heading">Date of birth</span>
         {{ appointment.patient.dateOfBirth | govukDate }}
         <div class="nhsuk-u-secondary-text-colour">{{ appointment.patient.dateOfBirth | age }} old</div>
       </td>
       <td class="nhsuk-table__cell">
-        {{ appointment.vaccinations | join(" and ") }}
+        <span class="nhsuk-table-responsive__heading">Vaccines booked</span>
+        <ul class="nhsuk-list">
+          {% for vaccination in appointment.vaccinations %}
+            <li class="nhsuk-u-margin-bottom-0">{{ vaccination }}</li>
+          {% endfor %}
+        </ul>
       </td>
 
       <td class="nhsuk-table__cell nhsuk-u-text-break-word">
+        <span class="nhsuk-table-responsive__heading">Contact details</span>
         {% if appointment.patient.contactDetails.mobile %}
-          {{ appointment.patient.contactDetails.mobile }}<br>
+          {{ appointment.patient.contactDetails.mobile | formatPhoneNumber }}<br>
         {% endif %}
         {% if appointment.patient.contactDetails.email %}
-          {{ appointment.patient.contactDetails.email }}<br>
+          <div>
+            {{ appointment.patient.contactDetails.email }}
+          </div>
         {% endif %}
       </td>
       <td class="nhsuk-table__cell">
+        <span class="nhsuk-table-responsive__heading">Cancellation reason</span>
         {% if appointment.cancelled.reason == "patient" %}
-          By patient
+          Cancelled by patient
         {% elif appointment.cancelled.reason == "organisation" %}
-          By site
+          Cancelled by site
         {% elif appointment.cancelled.reason == "auto" %}
           Already vaccinated
+        {% elif appointment.cancelled.reason == "rescheduled" %}
+          Rescheduled by patient
         {% endif %}
       </td>
     </tr>

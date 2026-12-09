@@ -1,7 +1,7 @@
 /**
  * @type {ESLint.ConfigData}
  */
-module.exports = {
+const legacyConfig = {
   extends: ['prettier'],
   ignorePatterns: [
     '**/lib/**',
@@ -17,7 +17,7 @@ module.exports = {
       files: ['**/*.{cjs,js,mjs}'],
       extends: [
         'eslint:recommended',
-        'plugin:import/recommended',
+        'plugin:import-x/recommended',
         'plugin:jsdoc/recommended-typescript-flavor',
         'plugin:n/recommended',
         'plugin:promise/recommended',
@@ -29,13 +29,13 @@ module.exports = {
       parserOptions: {
         ecmaVersion: 'latest'
       },
-      plugins: ['@typescript-eslint', 'import', 'jsdoc', 'n', 'promise'],
+      plugins: ['@typescript-eslint', 'import-x', 'jsdoc', 'n', 'promise'],
       rules: {
         // Always import Node.js packages from `node:*`
-        'import/enforce-node-protocol-usage': ['error', 'always'],
+        'n/prefer-node-protocol': 'error',
 
         // Check import or require statements are A-Z ordered
-        'import/order': [
+        'import-x/order': [
           'error',
           {
             'alphabetize': { order: 'asc' },
@@ -98,7 +98,7 @@ module.exports = {
       // ES modules mandatory file extensions
       files: ['**/*.mjs'],
       rules: {
-        'import/extensions': [
+        'import-x/extensions': [
           'error',
           'always',
           {
@@ -121,12 +121,34 @@ module.exports = {
       },
       parserOptions: {
         // Note: Allow ES2015 for import/export syntax
-        ecmaVersion: '2015'
+        ecmaVersion: 2015
       }
     }
   ],
   root: true
 }
+
+const path = require('node:path')
+
+const { FlatCompat } = require('@eslint/eslintrc')
+const js = require('@eslint/js')
+const { includeIgnoreFile } = require('eslint/config')
+
+const compat = new FlatCompat({
+  baseDirectory: __dirname,
+  recommendedConfig: js.configs.recommended
+})
+
+module.exports = [
+  includeIgnoreFile(path.join(__dirname, '.gitignore')),
+  ...compat.config(legacyConfig),
+  {
+    files: ['eslint.config.js'],
+    rules: {
+      'n/no-unpublished-require': 'off'
+    }
+  }
+]
 
 /**
  * @import { ESLint } from 'eslint'
