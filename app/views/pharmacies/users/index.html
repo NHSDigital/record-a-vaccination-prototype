@@ -65,26 +65,35 @@
         href: "/pharmacies/users/new"
       }) }}
 
-      {# <h2 class="nhsuk-heading-m">Group administrators</h2> #}
+      <div role="status" aria-live="polite" class="nhsuk-u-margin-top-7">
+        <p>Showing 1 to 10 of 30 users</p>
+      </div>
 
-      {# {% if groupAdministrators and (groupAdministrators | length) > 0 %}
-        <table class="nhsuk-table">
-          <thead class="nhsuk-table__head">
-            <tr class="nhsuk-table__row">
+      {% if groupAdministrators and (groupAdministrators | length) > 0 %}
+        <table class="nhsuk-table nhsuk-table-responsive" role="table">
+          <thead class="nhsuk-table__head" role="rowgroup">
+            <tr class="nhsuk-table__row" role="row">
               <th class="nhsuk-table__header" scope="col">Name</th>
               <th class="nhsuk-table__header" scope="col">Email</th>
               {% if (groupAdministrators | length) >= 2 %}
-                <th class="nhsuk-table__header" scope="col"></th>
+                <th class="nhsuk-table__header" scope="col">Actions</th>
               {% endif %}
             </tr>
           </thead>
-          <tbody class="nhsuk-table__body">
+          <tbody class="nhsuk-table__body" role="rowgroup">
             {% for user in groupAdministrators %}
-              <tr class="nhsuk-table__row">
-                <td class="nhsuk-table__cell">{{ user.firstName }} {{ user.lastName }}</td>
-                <td class="nhsuk-table__cell">{{ user.email }}</td>
+              <tr class="nhsuk-table__row" role="row">
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Name</span>
+                  {{ user.firstName }} {{ user.lastName }}
+                </td>
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Email</span>
+                  {{ user.email }}
+                </td>
                 {% if (groupAdministrators | length) >= 2 %}
-                  <td class="nhsuk-table__cell app-table__cell--right-aligned">
+                  <td class="nhsuk-table__cell">
+                    <span class="nhsuk-table-responsive__heading">Actions</span>
                     <a href="/pharmacies/{{ currentOrganisation.id }}/users/{{ user.id }}/deactivate-from-group">Deactivate<span class="nhsuk-u-visually-hidden"> {{ user.firstName }} {{ user.lastName }}</span></a>
                   </td>
                 {% endif %}
@@ -94,7 +103,7 @@
         </table>
       {% else %}
         <p>No group administrators added yet.</p>
-      {% endif %} #}
+      {% endif %}
 
       {% if users and(users | length) > 0 %}
         {% if (users | length) > 1 %}
