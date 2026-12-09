@@ -110,117 +110,36 @@
           }) }}
         {% endif %}
 
-        {{ table({
-          caption: {
-            text: "Childhood vaccination coverage",
-            size: "m"
-          },
-          firstCellIsHeader: true,
-          responsive: true,
-          head: [
-            {
-              text: "Nation",
-              sort: "ascending"
-            },
-            {
-              text: "MMR",
-              format: "numeric",
-              sort: true,
-              sortNext: "descending"
-            },
-            {
-              text: "6-in-1",
-              classes: "nhsuk-u-nowrap",
-              format: "numeric",
-              sort: true,
-              sortNext: "descending"
-            },
-            {
-              text: "Rotavirus",
-              format: "numeric",
-              sort: true,
-              sortNext: "descending"
-            }
-          ],
-          rows: [
-            [
-              {
-                text: "England"
-              },
-              {
-                text: "83.7%"
-              },
-              {
-                text: "92.8%"
-              },
-              {
-                text: "88.8%"
-              }
-            ],
-            [
-              {
-                text: "Northern Ireland"
-              },
-              {
-                text: "86.4%"
-              },
-              {
-                text: "94.6%"
-              },
-              {
-                text: "88.0%"
-              }
-            ],
-            [
-              {
-                text: "Scotland"
-              },
-              {
-                text: "89.2%"
-              },
-              {
-                text: "96.9%"
-              },
-              {
-                text: "92.2%"
-              }
-            ],
-            [
-              {
-                text: "Wales"
-              },
-              {
-                text: "89.5%"
-              },
-              {
-                text: "95.4%"
-              },
-              {
-                text: "92.0%"
-              }
-            ]
-          ]
-        }) }}
-
-
         <p>Showing 1 to 5 of 5 users</p>
 
-        <table class="nhsuk-table" id="pharmacies-table-data">
-          <thead class="nhsuk-table__head">
-            <tr class="nhsuk-table__row">
+        <table class="nhsuk-table nhsuk-table-responsive" id="pharmacies-table-data" role="table" data-module="nhsuk-table">
+          <thead class="nhsuk-table__head" role="rowgroup">
+            <tr class="nhsuk-table__row" role="row">
               <th class="nhsuk-table__header" scope="col">Name</th>
               <th class="nhsuk-table__header" scope="col">Email</th>
               <th class="nhsuk-table__header" scope="col">Pharmacies</th>
               <th class="nhsuk-table__header" scope="col">Actions</th>
             </tr>
           </thead>
-          <tbody class="nhsuk-table__body">
+          <tbody class="nhsuk-table__body" role="rowgroup">
             {% for user in users %}
-              <tr class="nhsuk-table__row">
-                <td class="nhsuk-table__cell">{{ user.firstName }} {{ user.lastName }}</td>
-                <td class="nhsuk-table__cell">{{ user.email }}</td>
-                <td class="nhsuk-table__cell">{{ userPharmacyCounts[user.id] or 0 }}</td>
-                <td class="nhsuk-table__cell"><a href="/pharmacies/users/{{ user.id }}">Manage<span class="nhsuk-u-visually-hidden"> {{ user.firstName }} {{ user.lastName }}</span></a></td>
+              <tr class="nhsuk-table__row" role="row">
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Name</span>
+                  {{ user.firstName }} {{ user.lastName }}
+                </td>
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Email</span>
+                  {{ user.email }}
+                </td>
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Pharmacies</span>
+                  {{ userPharmacyCounts[user.id] or 0 }}
+                </td>
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Actions</span>
+                  <a href="/pharmacies/users/{{ user.id }}">Manage<span class="nhsuk-u-visually-hidden"> {{ user.firstName }} {{ user.lastName }}</span></a>
+                </td>
               </tr>
             {% endfor %}
           </tbody>
