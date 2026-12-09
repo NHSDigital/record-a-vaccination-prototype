@@ -285,6 +285,8 @@ module.exports = router => {
   router.get('/pharmacies/users',(req, res) => {
     const data = req.session.data
     const companyId = res.locals.currentOrganisation.id
+    const perPage = 20
+    const requestedPage = parseInt(req.query.page, 10) || 1
     const activeTab = req.query.tab === 'admin' ? 'admin' : 'individual'
     const deactivatedGroupAdminId = req.query.deactivatedGroupAdminId
     const deactivatedUserId = req.query.deactivatedUserId
@@ -337,9 +339,53 @@ module.exports = router => {
       })
     })
 
+    const totalUsers = users.length
+    const pharmacySearch = String(req.query.pharmacySearch || '').trim()
+
+    if (pharmacySearch) {
+      const searchTerm = pharmacySearch.toLowerCase()
+      users = users.filter((user) => {
+        return `${user.firstName} ${user.lastName}`.toLowerCase().includes(searchTerm)
+      })
+    }
+
+    const totalResults = users.length
+    const totalPages = Math.max(1, Math.ceil(totalResults / perPage))
+    const page = Math.min(Math.max(requestedPage, 1), totalPages)
+    const indexStartFrom = (page - 1) * perPage
+    const usersOnPage = users.slice(indexStartFrom, indexStartFrom + perPage)
+    const resultsStart = totalResults > 0 ? indexStartFrom + 1 : 0
+    const resultsEnd = resultsStart + usersOnPage.length - 1
+    const userPageUrl = (pageNumber) => {
+      const query = new URLSearchParams({tab: 'individual', page: String(pageNumber)})
+      if (pharmacySearch) {
+        query.set('pharmacySearch', pharmacySearch)
+      }
+      return `/pharmacies/users?${query.toString()}`
+    }
+    const paginationItems = []
+    let lastPageAdded = 0
+
+    for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) {
+      if (pageNumber === 1 || pageNumber === totalPages || Math.abs(pageNumber - page) <= 1) {
+        if (lastPageAdded && pageNumber - lastPageAdded > 1) {
+          paginationItems.push({ellipsis: true})
+        }
+
+        paginationItems.push({
+          number: pageNumber,
+          href: userPageUrl(pageNumber),
+          current: pageNumber === page
+        })
+        lastPageAdded = pageNumber
+      }
+    }
+
+    const previousPageUrl = page > 1 ? userPageUrl(page - 1) : undefined
+    const nextPageUrl = page < totalPages ? userPageUrl(page + 1) : undefined
     const userPharmacyCounts = {}
 
-    for (const user of users) {
+    for (const user of usersOnPage) {
       userPharmacyCounts[user.id] = (user.organisations || []).filter((organisation) => {
         return pharmacyIds.includes(organisation.id) && organisation.status !== 'Deactivated'
       }).length
@@ -347,7 +393,18 @@ module.exports = router => {
 
     res.render('pharmacies/users/index', {
       activeTab,
-      users,
+      users: usersOnPage,
+      totalUsers,
+      totalResults,
+      pharmacySearch,
+      page,
+      perPage,
+      totalPages,
+      resultsStart,
+      resultsEnd,
+      paginationItems,
+      previousPageUrl,
+      nextPageUrl,
       groupAdministrators,
       deactivatedGroupAdmin,
       deactivatedUser,

@@ -1,6 +1,12 @@
 {% extends 'layout.html' %}
 
-{% set pageName = "Group administrators" if activeTab == "admin" else "Individual users" %}
+{% set pageName = "Group administrators" %}
+{% if activeTab == "individual" %}
+  {% set pageName = "Individual users" %}
+  {% if totalPages > 1 %}
+    {% set pageName = "Individual users (page " + page + " of " + totalPages + ")" %}
+  {% endif %}
+{% endif %}
 
 {% set currentSection = "pharmacies-users" %}
 
@@ -67,10 +73,11 @@
 
       {{ appSecondaryNavigation({
         visuallyHiddenTitle: "Secondary menu",
+        classes: "nhsuk-u-margin-bottom-5",
         items:
         [
         {
-          text: "Individual users (" + (users | length) + ")",
+          text: "Individual users (" + totalUsers + ")",
           href: "/pharmacies/users?tab=individual",
           current: (activeTab == "individual")
         },
@@ -122,12 +129,14 @@
           <p>No group administrators added yet.</p>
         {% endif %}
       {% else %}
-        {% if users and (users | length) > 0 %}
-          {% if (users | length) > 1 %}
+        {% if totalUsers > 10 %}
+          <form method="get" action="/pharmacies/users">
+            <input type="hidden" name="tab" value="individual">
             {{ input({
                 id: "pharmacy-search",
                 name: "pharmacySearch",
                 type: "search",
+                value: pharmacySearch,
                 label: {
                   text: "Search by name",
                   size: "s"
@@ -137,13 +146,15 @@
                   classes: "nhsuk-u-margin-top-5 nhsuk-u-margin-bottom-2"
                 }
               }) }}
-          {% endif %}
+          </form>
+        {% endif %}
 
-          <div role="status" aria-live="polite" class="nhsuk-u-margin-top-3">
-            <p id="users-results-caption" data-total-results="{{ users | length }}"
-              data-results-start="1" data-results-end="{{ users | length }}"
+        {% if users and (users | length) > 0 %}
+          <div role="status" aria-live="polite" class="nhsuk-u-margin-top-5">
+            <p id="users-results-caption" data-total-results="{{ totalResults }}"
+              data-results-start="{{ resultsStart }}" data-results-end="{{ resultsEnd }}"
               data-results-label="users" data-results-range-separator="to">
-              Showing 1 to {{ users | length }} of {{ users | length }} users
+              Showing {{ resultsStart }} to {{ resultsEnd }} of {{ totalResults }} users
             </p>
           </div>
 
@@ -185,28 +196,23 @@
             </tbody>
           </table>
 
-          {{ pagination({
-            next: {
-              href: "#"
-            },
-            items: [
-              {
-                number: 1,
-                href: "#",
-                current: true
-              },
-              {
-                number: 2,
-                href: "#"
-              },
-              {
-                number: 3,
-                href: "#"
-              }
-            ]
-          }) }}
+          {% if totalResults >= perPage %}
+            {{ pagination({
+              previous: {
+                href: previousPageUrl
+              } if previousPageUrl,
+              next: {
+                href: nextPageUrl
+              } if nextPageUrl,
+              items: paginationItems
+            }) }}
+          {% endif %}
         {% else %}
-          <p>No users added to individual pharmacies yet.</p>
+          {% if pharmacySearch %}
+            <p>No users matching {{ pharmacySearch }}.</p>
+          {% else %}
+            <p>No users added to individual pharmacies yet.</p>
+          {% endif %}
         {% endif %}
       {% endif %}
 

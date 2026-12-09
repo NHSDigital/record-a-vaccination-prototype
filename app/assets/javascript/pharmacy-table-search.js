@@ -26,8 +26,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const hasQuery = Boolean(query && query.trim());
 
     if (hasQuery) {
-      const end = visibleRows > 0 ? visibleRows : 0;
-      resultsCaption.textContent = `Showing ${visibleRows > 0 ? 1 : 0} ${resultsRangeSeparator} ${end} of ${totalResults} ${resultsLabel}`;
+      const start = visibleRows > 0 ? (resultsLabel === 'users' ? resultsStart : 1) : 0;
+      const end = visibleRows > 0 ? start + visibleRows - 1 : 0;
+      resultsCaption.textContent = `Showing ${start} ${resultsRangeSeparator} ${end} of ${totalResults} ${resultsLabel}`;
       return;
     }
 
