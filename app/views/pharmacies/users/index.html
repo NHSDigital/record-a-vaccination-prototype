@@ -1,6 +1,6 @@
 {% extends 'layout.html' %}
 
-{% set pageName = "Users (page 1 of 3)" %}
+{% set pageName = "Group administrators" if activeTab == "admin" else "Individual users" %}
 
 {% set currentSection = "pharmacies-users" %}
 
@@ -65,146 +65,147 @@
         href: "/pharmacies/users/new"
       }) }}
 
-      <div role="status" aria-live="polite" class="nhsuk-u-margin-top-7">
-        <p>Showing 1 to 10 of 30 users</p>
-      </div>
+      {{ appSecondaryNavigation({
+        visuallyHiddenTitle: "Secondary menu",
+        items:
+        [
+        {
+          text: "Individual users (" + (users | length) + ")",
+          href: "/pharmacies/users?tab=individual",
+          current: (activeTab == "individual")
+        },
+        {
+          text: "Group administrators (" + (groupAdministrators | length) + ")",
+          href: "/pharmacies/users?tab=admin",
+          current: (activeTab == "admin")
+        }
+        ]
+      }) }}
 
-      {% if groupAdministrators and (groupAdministrators | length) > 0 %}
-        <table class="nhsuk-table nhsuk-table-responsive" role="table">
-          <thead class="nhsuk-table__head" role="rowgroup">
-            <tr class="nhsuk-table__row" role="row">
-              <th class="nhsuk-table__header" scope="col">Name</th>
-              <th class="nhsuk-table__header" scope="col">Email</th>
-              {% if (groupAdministrators | length) >= 2 %}
-                <th class="nhsuk-table__header" scope="col">Actions</th>
-              {% endif %}
-            </tr>
-          </thead>
-          <tbody class="nhsuk-table__body" role="rowgroup">
-            {% for user in groupAdministrators %}
+      {% if activeTab == "admin" %}
+        {% if groupAdministrators and (groupAdministrators | length) > 0 %}
+          <table class="nhsuk-table nhsuk-table-responsive" role="table">
+            <thead class="nhsuk-table__head" role="rowgroup">
               <tr class="nhsuk-table__row" role="row">
-                <td class="nhsuk-table__cell">
-                  <span class="nhsuk-table-responsive__heading">Name</span>
-                  {{ user.firstName }} {{ user.lastName }}
-                </td>
-                <td class="nhsuk-table__cell">
-                  <span class="nhsuk-table-responsive__heading">Email</span>
-                  {{ user.email }}
-                </td>
+                <th class="nhsuk-table__header" scope="col">Name</th>
+                <th class="nhsuk-table__header" scope="col">Email</th>
                 {% if (groupAdministrators | length) >= 2 %}
-                  <td class="nhsuk-table__cell">
-                    <span class="nhsuk-table-responsive__heading">Actions</span>
-                    <a href="/pharmacies/{{ currentOrganisation.id }}/users/{{ user.id }}/deactivate-from-group">Deactivate<span class="nhsuk-u-visually-hidden"> {{ user.firstName }} {{ user.lastName }}</span></a>
-                  </td>
+                  <th class="nhsuk-table__header" scope="col">Actions</th>
                 {% endif %}
               </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      {% else %}
-        <p>No group administrators added yet.</p>
-      {% endif %}
-
-      {% if users and(users | length) > 0 %}
-        {% if (users | length) > 1 %}
-          {{ input({
-              id: "pharmacy-search",
-              name: "pharmacySearch",
-              type: "search",
-              label: {
-                text: "Search by name",
-                size: "s"
-              },
-              classes: "nhsuk-input--width-20",
-              formGroup: {
-                classes: "nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-4"
-              }
-            }) }}
+            </thead>
+            <tbody class="nhsuk-table__body" role="rowgroup">
+              {% for user in groupAdministrators %}
+                <tr class="nhsuk-table__row" role="row">
+                  <td class="nhsuk-table__cell">
+                    <span class="nhsuk-table-responsive__heading">Name</span>
+                    {{ user.firstName }}
+                    {{ user.lastName }}
+                  </td>
+                  <td class="nhsuk-table__cell">
+                    <span class="nhsuk-table-responsive__heading">Email</span>
+                    {{ user.email }}
+                  </td>
+                  {% if (groupAdministrators | length) >= 2 %}
+                    <td class="nhsuk-table__cell">
+                      <span class="nhsuk-table-responsive__heading">Actions</span>
+                      <a href="/pharmacies/{{ currentOrganisation.id }}/users/{{ user.id }}/deactivate-from-group">Deactivate<span class="nhsuk-u-visually-hidden">
+                          {{ user.firstName }}
+                          {{ user.lastName }}</span></a>
+                    </td>
+                  {% endif %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p>No group administrators added yet.</p>
         {% endif %}
-
-        {{ appSecondaryNavigation({
-          visuallyHiddenTitle: "Secondary menu",
-          items:
-          [
-          {
-            text: "Individual users (" + (users | length) + ")",
-            href: "/pharmacies/users?=individual",
-            current: true
-          },
-          {
-            text: "Group administrators (2)",
-            href: "/pharmacies//users?=admin",
-            current: false
-          }
-          ]
-        }) }}
-
-        <div role="status" aria-live="polite" class="nhsuk-u-margin-top-7">
-          <p>Showing 1 to 10 of 30 users</p>
-        </div>
-
-        <table class="nhsuk-table nhsuk-table-responsive nhsuk-table--sortable" id="pharmacies-table-data" role="table" data-module="nhsuk-table">
-          <caption class="nhsuk-u-visually-hidden">Column headers are sortable</caption>
-          <thead class="nhsuk-table__head" role="rowgroup">
-            <tr class="nhsuk-table__row" role="row">
-              <th class="nhsuk-table__header" scope="col" data-sort aria-sort="ascending">Name</th>
-              <th class="nhsuk-table__header" scope="col" data-sort>Email</th>
-              <th class="nhsuk-table__header" scope="col" data-sort>Pharmacies</th>
-              <th class="nhsuk-table__header" scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody class="nhsuk-table__body" role="rowgroup">
-            {% for user in users %}
-              {% set userName = user.firstName + " " + user.lastName %}
-              <tr class="nhsuk-table__row" role="row">
-                <td class="nhsuk-table__cell" data-sort-value="{{ userName }}">
-                  <span class="nhsuk-table-responsive__heading">Name</span>
-                  {{ user.firstName }}
-                  {{ user.lastName }}
-                </td>
-                <td class="nhsuk-table__cell" data-sort-value="{{ user.email }}">
-                  <span class="nhsuk-table-responsive__heading">Email</span>
-                  {{ user.email }}
-                </td>
-                <td class="nhsuk-table__cell" data-sort-value="{{ userPharmacyCounts[user.id] or 0 }}">
-                  <span class="nhsuk-table-responsive__heading">Pharmacies</span>
-                  {{ userPharmacyCounts[user.id] or 0 }}
-                </td>
-                <td class="nhsuk-table__cell">
-                  <span class="nhsuk-table-responsive__heading">Actions</span>
-                  <a href="/pharmacies/users/{{ user.id }}">Manage<span class="nhsuk-u-visually-hidden">
-                      {{ user.firstName }}
-                      {{ user.lastName }}</span></a>
-                </td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-
-        {{ pagination({
-          next: {
-            href: "#"
-          },
-          items: [
-            {
-              number: 1,
-              href: "#",
-              current: true
-            },
-            {
-              number: 2,
-              href: "#"
-            },
-            {
-              number: 3,
-              href: "#"
-            }
-          ]
-        }) }}
-
       {% else %}
-        <p>No users added to individual pharmacies yet.</p>
+        {% if users and (users | length) > 0 %}
+          {% if (users | length) > 1 %}
+            {{ input({
+                id: "pharmacy-search",
+                name: "pharmacySearch",
+                type: "search",
+                label: {
+                  text: "Search by name",
+                  size: "s"
+                },
+                classes: "nhsuk-input--width-20",
+                formGroup: {
+                  classes: "nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-4"
+                }
+              }) }}
+          {% endif %}
+
+          <div role="status" aria-live="polite" class="nhsuk-u-margin-top-7">
+            <p>Showing 1 to 10 of 30 users</p>
+          </div>
+
+          <table class="nhsuk-table nhsuk-table-responsive nhsuk-table--sortable" id="pharmacies-table-data" role="table" data-module="nhsuk-table">
+            <caption class="nhsuk-u-visually-hidden">Column headers are sortable</caption>
+            <thead class="nhsuk-table__head" role="rowgroup">
+              <tr class="nhsuk-table__row" role="row">
+                <th class="nhsuk-table__header" scope="col" data-sort aria-sort="ascending">Name</th>
+                <th class="nhsuk-table__header" scope="col" data-sort>Email</th>
+                <th class="nhsuk-table__header" scope="col" data-sort>Pharmacies</th>
+                <th class="nhsuk-table__header" scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="nhsuk-table__body" role="rowgroup">
+              {% for user in users %}
+                {% set userName = user.firstName + " " + user.lastName %}
+                <tr class="nhsuk-table__row" role="row">
+                  <td class="nhsuk-table__cell" data-sort-value="{{ userName }}">
+                    <span class="nhsuk-table-responsive__heading">Name</span>
+                    {{ user.firstName }}
+                    {{ user.lastName }}
+                  </td>
+                  <td class="nhsuk-table__cell" data-sort-value="{{ user.email }}">
+                    <span class="nhsuk-table-responsive__heading">Email</span>
+                    {{ user.email }}
+                  </td>
+                  <td class="nhsuk-table__cell" data-sort-value="{{ userPharmacyCounts[user.id] or 0 }}">
+                    <span class="nhsuk-table-responsive__heading">Pharmacies</span>
+                    {{ userPharmacyCounts[user.id] or 0 }}
+                  </td>
+                  <td class="nhsuk-table__cell">
+                    <span class="nhsuk-table-responsive__heading">Actions</span>
+                    <a href="/pharmacies/users/{{ user.id }}">Manage<span class="nhsuk-u-visually-hidden">
+                        {{ user.firstName }}
+                        {{ user.lastName }}</span></a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+          {{ pagination({
+            next: {
+              href: "#"
+            },
+            items: [
+              {
+                number: 1,
+                href: "#",
+                current: true
+              },
+              {
+                number: 2,
+                href: "#"
+              },
+              {
+                number: 3,
+                href: "#"
+              }
+            ]
+          }) }}
+        {% else %}
+          <p>No users added to individual pharmacies yet.</p>
+        {% endif %}
       {% endif %}
+
     </div>
   </div>
 {% endblock %}

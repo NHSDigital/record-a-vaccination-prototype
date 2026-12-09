@@ -285,6 +285,7 @@ module.exports = router => {
   router.get('/pharmacies/users',(req, res) => {
     const data = req.session.data
     const companyId = res.locals.currentOrganisation.id
+    const activeTab = req.query.tab === 'admin' ? 'admin' : 'individual'
     const deactivatedGroupAdminId = req.query.deactivatedGroupAdminId
     const deactivatedUserId = req.query.deactivatedUserId
     const deactivatedFromPharmacyId = req.query.deactivatedFromPharmacyId
@@ -345,6 +346,7 @@ module.exports = router => {
     }
 
     res.render('pharmacies/users/index', {
+      activeTab,
       users,
       groupAdministrators,
       deactivatedGroupAdmin,
@@ -399,7 +401,7 @@ module.exports = router => {
 
     groupRole.status = 'Deactivated'
 
-    res.redirect(`/pharmacies/users?deactivatedGroupAdminId=${user.id}`)
+    res.redirect(`/pharmacies/users?tab=admin&deactivatedGroupAdminId=${user.id}`)
   })
 
   router.get('/pharmacies/users/new',(req, res) => {
