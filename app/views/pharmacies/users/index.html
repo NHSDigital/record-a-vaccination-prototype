@@ -15,10 +15,11 @@
       {% endif %}
       {% if deactivatedGroupAdmin %}
         {% set html %}
-          <h3 class="nhsuk-notification-banner__heading">
+        <h3 class="nhsuk-notification-banner__heading">
             User deactivated
           </h3>
-          <p>{{ deactivatedGroupAdmin.firstName }} {{ deactivatedGroupAdmin.lastName }} has been successfully deactivated from the pharmacy group.</p>
+        <p>{{ deactivatedGroupAdmin.firstName }}
+          {{ deactivatedGroupAdmin.lastName }} has been successfully deactivated from the pharmacy group.</p>
         {% endset %}
 
         {{ notificationBanner({
@@ -28,10 +29,11 @@
       {% endif %}
       {% if deactivatedUser and deactivatedFromPharmacy %}
         {% set html %}
-          <h3 class="nhsuk-notification-banner__heading">
+        <h3 class="nhsuk-notification-banner__heading">
             User deactivated
           </h3>
-          <p>{{ deactivatedUser.firstName }} {{ deactivatedUser.lastName }} has been successfully deactivated from {{ deactivatedFromPharmacy.name }} ({{ deactivatedFromPharmacy.id }}).</p>
+        <p>{{ deactivatedUser.firstName }}
+          {{ deactivatedUser.lastName }} has been successfully deactivated from {{ deactivatedFromPharmacy.name }} ({{ deactivatedFromPharmacy.id }}).</p>
         {% endset %}
 
         {{ notificationBanner({
@@ -41,10 +43,11 @@
       {% endif %}
       {% if deactivatedFromAllUser %}
         {% set html %}
-          <h3 class="nhsuk-notification-banner__heading">
+        <h3 class="nhsuk-notification-banner__heading">
             User deactivated
           </h3>
-          <p>{{ deactivatedFromAllUser.firstName }} {{ deactivatedFromAllUser.lastName }} has been successfully deactivated from {{ deactivatedFromAllCount | plural("pharmacy") }}.</p>
+        <p>{{ deactivatedFromAllUser.firstName }}
+          {{ deactivatedFromAllUser.lastName }} has been successfully deactivated from {{ deactivatedFromAllCount | plural("pharmacy") }}.</p>
         {% endset %}
 
         {{ notificationBanner({
@@ -95,23 +98,43 @@
 
       {# <h2 class="nhsuk-heading-m">Users at individual pharmacies</h2> #}
 
-      {% if users and (users | length) > 0 %}
+      {% if users and(users | length) > 0 %}
         {% if (users | length) > 1 %}
           {{ input({
             id: "pharmacy-search",
             name: "pharmacySearch",
             type: "search",
             label: {
-              text: "Search"
+              text: "Search by name",
+              size: "s"
             },
             classes: "nhsuk-input--width-20",
             formGroup: {
-              classes: "nhsuk-u-margin-bottom-4"
+              classes: "nhsuk-u-margin-bottom-3"
             }
           }) }}
+          <p>Showing 1 to 10 of 30 users</p>
         {% endif %}
 
-        <p>Showing 1 to 5 of 5 users</p>
+        
+        {{ appSecondaryNavigation({
+          visuallyHiddenTitle: "Secondary menu",
+          items:
+          [
+          {
+            text: "Individual users (30)",
+            href: "/user-admin/invited",
+            current: true
+          },
+          {
+            text: "Group administrators (2)",
+            href: "/user-admin",
+            current: (currentSubSection == "active")
+          }
+          ]
+        }) }}
+
+        <br>
 
         <table class="nhsuk-table nhsuk-table-responsive" id="pharmacies-table-data" role="table" data-module="nhsuk-table">
           <thead class="nhsuk-table__head" role="rowgroup">
@@ -127,7 +150,8 @@
               <tr class="nhsuk-table__row" role="row">
                 <td class="nhsuk-table__cell">
                   <span class="nhsuk-table-responsive__heading">Name</span>
-                  {{ user.firstName }} {{ user.lastName }}
+                  {{ user.firstName }}
+                  {{ user.lastName }}
                 </td>
                 <td class="nhsuk-table__cell">
                   <span class="nhsuk-table-responsive__heading">Email</span>
@@ -139,7 +163,9 @@
                 </td>
                 <td class="nhsuk-table__cell">
                   <span class="nhsuk-table-responsive__heading">Actions</span>
-                  <a href="/pharmacies/users/{{ user.id }}">Manage<span class="nhsuk-u-visually-hidden"> {{ user.firstName }} {{ user.lastName }}</span></a>
+                  <a href="/pharmacies/users/{{ user.id }}">Manage<span class="nhsuk-u-visually-hidden">
+                      {{ user.firstName }}
+                      {{ user.lastName }}</span></a>
                 </td>
               </tr>
             {% endfor %}
