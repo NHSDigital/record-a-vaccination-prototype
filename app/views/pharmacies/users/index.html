@@ -158,58 +158,60 @@
             </p>
           </div>
 
-          <table class="nhsuk-table nhsuk-table-responsive nhsuk-table--sortable" id="pharmacies-table-data" role="table" data-module="nhsuk-table">
-            <caption class="nhsuk-u-visually-hidden">Column headers are sortable</caption>
-            <thead class="nhsuk-table__head" role="rowgroup">
-              <tr class="nhsuk-table__row" role="row">
-                <th class="nhsuk-table__header" scope="col" data-sort aria-sort="ascending">Name</th>
-                <th class="nhsuk-table__header" scope="col" data-sort>Email</th>
-                <th class="nhsuk-table__header" scope="col" data-sort>Pharmacies</th>
-                <th class="nhsuk-table__header" scope="col">Actions</th>
-              </tr>
-            </thead>
-            <tbody class="nhsuk-table__body" role="rowgroup">
-              {% for user in users %}
-                {% set userName = user.firstName + " " + user.lastName %}
+          <div id="users-table-results">
+            <table class="nhsuk-table nhsuk-table-responsive nhsuk-table--sortable" id="pharmacies-table-data" role="table" data-module="nhsuk-table">
+              <caption class="nhsuk-u-visually-hidden">Column headers are sortable</caption>
+              <thead class="nhsuk-table__head" role="rowgroup">
                 <tr class="nhsuk-table__row" role="row">
-                  <td class="nhsuk-table__cell" data-sort-value="{{ userName }}">
-                    <span class="nhsuk-table-responsive__heading">Name</span>
-                    {{ user.firstName }}
-                    {{ user.lastName }}
-                  </td>
-                  <td class="nhsuk-table__cell" data-sort-value="{{ user.email }}">
-                    <span class="nhsuk-table-responsive__heading">Email</span>
-                    {{ user.email }}
-                  </td>
-                  <td class="nhsuk-table__cell" data-sort-value="{{ userPharmacyCounts[user.id] or 0 }}">
-                    <span class="nhsuk-table-responsive__heading">Pharmacies</span>
-                    {{ userPharmacyCounts[user.id] or 0 }}
-                  </td>
-                  <td class="nhsuk-table__cell">
-                    <span class="nhsuk-table-responsive__heading">Actions</span>
-                    <a href="/pharmacies/users/{{ user.id }}">Manage<span class="nhsuk-u-visually-hidden">
-                        {{ user.firstName }}
-                        {{ user.lastName }}</span></a>
-                  </td>
+                  <th class="nhsuk-table__header" scope="col" data-sort aria-sort="ascending">Name</th>
+                  <th class="nhsuk-table__header" scope="col" data-sort>Email</th>
+                  <th class="nhsuk-table__header" scope="col" data-sort>Pharmacies</th>
+                  <th class="nhsuk-table__header" scope="col">Actions</th>
                 </tr>
-              {% endfor %}
-            </tbody>
-          </table>
+              </thead>
+              <tbody class="nhsuk-table__body" role="rowgroup">
+                {% for user in users %}
+                  {% set userName = user.firstName + " " + user.lastName %}
+                  <tr class="nhsuk-table__row" role="row">
+                    <td class="nhsuk-table__cell" data-sort-value="{{ userName }}">
+                      <span class="nhsuk-table-responsive__heading">Name</span>
+                      {{ user.firstName }}
+                      {{ user.lastName }}
+                    </td>
+                    <td class="nhsuk-table__cell" data-sort-value="{{ user.email }}">
+                      <span class="nhsuk-table-responsive__heading">Email</span>
+                      {{ user.email }}
+                    </td>
+                    <td class="nhsuk-table__cell" data-sort-value="{{ userPharmacyCounts[user.id] or 0 }}">
+                      <span class="nhsuk-table-responsive__heading">Pharmacies</span>
+                      {{ userPharmacyCounts[user.id] or 0 }}
+                    </td>
+                    <td class="nhsuk-table__cell">
+                      <span class="nhsuk-table-responsive__heading">Actions</span>
+                      <a href="/pharmacies/users/{{ user.id }}">Manage<span class="nhsuk-u-visually-hidden">
+                          {{ user.firstName }}
+                          {{ user.lastName }}</span></a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
 
-          {% if totalResults >= perPage %}
-            {{ pagination({
-              previous: {
-                href: previousPageUrl
-              } if previousPageUrl,
-              next: {
-                href: nextPageUrl
-              } if nextPageUrl,
-              items: paginationItems
-            }) }}
-          {% endif %}
+            {% if totalResults >= perPage %}
+              {{ pagination({
+                previous: {
+                  href: previousPageUrl
+                } if previousPageUrl,
+                next: {
+                  href: nextPageUrl
+                } if nextPageUrl,
+                items: paginationItems
+              }) }}
+            {% endif %}
+          </div>
         {% else %}
           {% if pharmacySearch %}
-            <p>No users matching {{ pharmacySearch }}.</p>
+            <p>No results found</p>
           {% else %}
             <p>No users added to individual pharmacies yet.</p>
           {% endif %}

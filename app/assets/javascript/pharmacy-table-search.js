@@ -18,12 +18,23 @@ document.addEventListener('DOMContentLoaded', function () {
   const resultsEnd = Number(resultsCaption?.dataset.resultsEnd || totalRows);
   const resultsLabel = resultsCaption?.dataset.resultsLabel || 'pharmacies';
   const resultsRangeSeparator = resultsCaption?.dataset.resultsRangeSeparator || '-';
+  const resultsContainer = resultsLabel === 'users' ? document.getElementById('users-table-results') : null;
 
   const updateResultsCaption = function (query) {
     if (!resultsCaption) return;
 
     const visibleRows = Array.from(rows).filter(row => row.style.display !== 'none').length;
     const hasQuery = Boolean(query && query.trim());
+    const noResults = resultsLabel === 'users' && hasQuery && visibleRows === 0;
+
+    if (resultsContainer) {
+      resultsContainer.hidden = noResults;
+    }
+
+    if (noResults) {
+      resultsCaption.textContent = 'No results found';
+      return;
+    }
 
     if (hasQuery) {
       const start = visibleRows > 0 ? (resultsLabel === 'users' ? resultsStart : 1) : 0;
