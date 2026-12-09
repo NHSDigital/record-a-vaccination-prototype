@@ -138,30 +138,30 @@
 
         <p>Showing 1 to 10 of 30 users</p>
 
-        
-
-        <table class="nhsuk-table nhsuk-table-responsive" id="pharmacies-table-data" role="table" data-module="nhsuk-table">
+        <table class="nhsuk-table nhsuk-table-responsive nhsuk-table--sortable" id="pharmacies-table-data" role="table" data-module="nhsuk-table">
+          <caption class="nhsuk-u-visually-hidden">Column headers are sortable</caption>
           <thead class="nhsuk-table__head" role="rowgroup">
             <tr class="nhsuk-table__row" role="row">
-              <th class="nhsuk-table__header" scope="col">Name</th>
-              <th class="nhsuk-table__header" scope="col">Email</th>
-              <th class="nhsuk-table__header" scope="col">Pharmacies</th>
+              <th class="nhsuk-table__header" scope="col" data-sort aria-sort="ascending">Name</th>
+              <th class="nhsuk-table__header" scope="col" data-sort>Email</th>
+              <th class="nhsuk-table__header" scope="col" data-sort>Pharmacies</th>
               <th class="nhsuk-table__header" scope="col">Actions</th>
             </tr>
           </thead>
           <tbody class="nhsuk-table__body" role="rowgroup">
             {% for user in users %}
+              {% set userName = user.firstName + " " + user.lastName %}
               <tr class="nhsuk-table__row" role="row">
-                <td class="nhsuk-table__cell">
+                <td class="nhsuk-table__cell" data-sort-value="{{ userName }}">
                   <span class="nhsuk-table-responsive__heading">Name</span>
                   {{ user.firstName }}
                   {{ user.lastName }}
                 </td>
-                <td class="nhsuk-table__cell">
+                <td class="nhsuk-table__cell" data-sort-value="{{ user.email }}">
                   <span class="nhsuk-table-responsive__heading">Email</span>
                   {{ user.email }}
                 </td>
-                <td class="nhsuk-table__cell">
+                <td class="nhsuk-table__cell" data-sort-value="{{ userPharmacyCounts[user.id] or 0 }}">
                   <span class="nhsuk-table-responsive__heading">Pharmacies</span>
                   {{ userPharmacyCounts[user.id] or 0 }}
                 </td>
