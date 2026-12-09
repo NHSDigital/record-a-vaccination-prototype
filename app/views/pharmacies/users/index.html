@@ -96,47 +96,43 @@
         <p>No group administrators added yet.</p>
       {% endif %} #}
 
-      {# <h2 class="nhsuk-heading-m">Users at individual pharmacies</h2> #}
-
       {% if users and(users | length) > 0 %}
         {% if (users | length) > 1 %}
           {{ input({
-            id: "pharmacy-search",
-            name: "pharmacySearch",
-            type: "search",
-            label: {
-              text: "Search by name",
-              size: "s"
-            },
-            classes: "nhsuk-input--width-20",
-            formGroup: {
-              classes: "nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-4"
-            }
-          }) }}
+              id: "pharmacy-search",
+              name: "pharmacySearch",
+              type: "search",
+              label: {
+                text: "Search by name",
+                size: "s"
+              },
+              classes: "nhsuk-input--width-20",
+              formGroup: {
+                classes: "nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-4"
+              }
+            }) }}
         {% endif %}
 
-        
         {{ appSecondaryNavigation({
           visuallyHiddenTitle: "Secondary menu",
           items:
           [
           {
-            text: "Individual users (30)",
-            href: "/user-admin/invited",
+            text: "Individual users (" + (users | length) + ")",
+            href: "/pharmacies/users?=individual",
             current: true
           },
           {
             text: "Group administrators (2)",
-            href: "/user-admin",
-            current: (currentSubSection == "active")
+            href: "/pharmacies//users?=admin",
+            current: false
           }
           ]
         }) }}
 
-        <br>
-        <br>
-
-        <p>Showing 1 to 10 of 30 users</p>
+        <div role="status" aria-live="polite" class="nhsuk-u-margin-top-7">
+          <p>Showing 1 to 10 of 30 users</p>
+        </div>
 
         <table class="nhsuk-table nhsuk-table-responsive nhsuk-table--sortable" id="pharmacies-table-data" role="table" data-module="nhsuk-table">
           <caption class="nhsuk-u-visually-hidden">Column headers are sortable</caption>
