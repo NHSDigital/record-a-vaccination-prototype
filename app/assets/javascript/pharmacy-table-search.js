@@ -11,11 +11,13 @@ document.addEventListener('DOMContentLoaded', function () {
   const table = document.getElementById('pharmacies-table-data');
   if (!table) return;
   const rows = table.querySelectorAll('tbody tr');
-  const resultsCaption = document.getElementById('pharmacies-results-caption');
+  const resultsCaption = document.getElementById('pharmacies-results-caption') || document.getElementById('users-results-caption');
   const totalRows = rows.length;
-  const totalOrganisations = Number(resultsCaption?.dataset.totalOrganisations || totalRows);
+  const totalResults = Number(resultsCaption?.dataset.totalResults || resultsCaption?.dataset.totalOrganisations || totalRows);
   const resultsStart = Number(resultsCaption?.dataset.resultsStart || (totalRows > 0 ? 1 : 0));
   const resultsEnd = Number(resultsCaption?.dataset.resultsEnd || totalRows);
+  const resultsLabel = resultsCaption?.dataset.resultsLabel || 'pharmacies';
+  const resultsRangeSeparator = resultsCaption?.dataset.resultsRangeSeparator || '-';
 
   const updateResultsCaption = function (query) {
     if (!resultsCaption) return;
@@ -25,11 +27,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (hasQuery) {
       const end = visibleRows > 0 ? visibleRows : 0;
-      resultsCaption.textContent = `Showing ${visibleRows > 0 ? 1 : 0} - ${end} of ${totalOrganisations} pharmacies`;
+      resultsCaption.textContent = `Showing ${visibleRows > 0 ? 1 : 0} ${resultsRangeSeparator} ${end} of ${totalResults} ${resultsLabel}`;
       return;
     }
 
-    resultsCaption.textContent = `Showing ${resultsStart} - ${resultsEnd} of ${totalOrganisations} pharmacies`;
+    resultsCaption.textContent = `Showing ${resultsStart} ${resultsRangeSeparator} ${resultsEnd} of ${totalResults} ${resultsLabel}`;
   };
 
   const filterRows = function (query) {
@@ -45,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   searchInputs.forEach(input => {
     input.addEventListener('input', function () {
-      const query = this.value.toLowerCase();
+      const query = this.value.trim().toLowerCase();
 
       searchInputs.forEach(otherInput => {
         if (otherInput !== this) {

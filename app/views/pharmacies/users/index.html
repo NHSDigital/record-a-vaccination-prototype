@@ -140,7 +140,11 @@
           {% endif %}
 
           <div role="status" aria-live="polite" class="nhsuk-u-margin-top-7">
-            <p>Showing 1 to 10 of 30 users</p>
+            <p id="users-results-caption" data-total-results="{{ users | length }}"
+              data-results-start="1" data-results-end="{{ users | length }}"
+              data-results-label="users" data-results-range-separator="to">
+              Showing 1 to {{ users | length }} of {{ users | length }} users
+            </p>
           </div>
 
           <table class="nhsuk-table nhsuk-table-responsive nhsuk-table--sortable" id="pharmacies-table-data" role="table" data-module="nhsuk-table">
