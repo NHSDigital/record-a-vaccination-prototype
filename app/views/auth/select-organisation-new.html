@@ -32,6 +32,9 @@
           label: {
             text: "Search"
           },
+          hint: {
+            text: "Search by name, ODS code, address or postcode"
+          },
           classes: "nhsuk-input--width-20",
           attributes: {
             "data-module": "app-radios-filter"
@@ -40,6 +43,15 @@
             classes: "nhsuk-u-margin-bottom-4"
           }
         }) }}
+
+        <p
+          class="nhsuk-body"
+          data-radios-filter-no-results
+          role="status"
+          aria-live="polite"
+        >
+          <span data-radios-filter-result-count>20 results</span>
+        </p>
 
         <div class="app-scrollable-container">
           {{ radios({

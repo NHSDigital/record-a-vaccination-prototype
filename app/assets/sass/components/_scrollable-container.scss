@@ -1,24 +1,34 @@
 .app-scrollable-container {
-  max-height: 500px;
-  overflow-y: scroll;
-  margin-bottom: nhsuk-spacing(4);
-  padding: nhsuk-spacing(1);
+  @include nhsuk-media-query($from: tablet) {
+    max-height: 500px;
+    overflow-y: scroll;
+    margin-bottom: nhsuk-spacing(4);
+    padding: nhsuk-spacing(4);
+    border: 1px solid $nhsuk-border-colour;
+    background-color: nhsuk-colour("white");
+    width: fit-content;
 
-  // Force scrollbar to always be visible on WebKit browsers (Chrome, Safari)
-  &::-webkit-scrollbar {
-    width: $nhsuk-border-width-inset-text;
-  }
+    &::-webkit-scrollbar {
+      width: $nhsuk-border-width-inset-text;
+    }
 
-  &::-webkit-scrollbar-track {
-    background: $nhsuk-border-colour;
-  }
+    &::-webkit-scrollbar-track {
+      background: $nhsuk-border-colour;
+    }
 
-  &::-webkit-scrollbar-thumb {
-    background: $nhsuk-input-border-colour;
-    border-radius: 4px;
+    &::-webkit-scrollbar-thumb {
+      background: $nhsuk-input-border-colour;
+      border-radius: 4px;
+    }
   }
+  
+}
+.app-scrollable-container:focus {
+outline: 4px solid #ffeb3b;
 }
 
-.app-scrollable-container--fixed-height {
-  min-height: 500px;
+@include nhsuk-media-query($from: tablet) {
+  .app-scrollable-container--fixed-height {
+    min-height: 500px;
+  }
 }
