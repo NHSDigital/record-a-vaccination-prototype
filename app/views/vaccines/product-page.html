@@ -1,9 +1,12 @@
 {% extends 'layout.html' %}
 
-{% set pageName = vaccine.vaccineProduct %}
+{% if data.tab == "inactive" %}
+{% set pageName = vaccine.vaccineProduct + " deactivated batches" %}
+{% else %}
+{% set pageName = vaccine.vaccineProduct + " active batches" %}
+{% endif %}
 
 {% set currentSection = "vaccines" %}
-
 
 {% block beforeContent %}
   {{ backLink({
