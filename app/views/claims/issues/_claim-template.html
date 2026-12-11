@@ -1,7 +1,7 @@
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
 
-    <h1 class="nhsuk-heading-l">{{ pageName }}</h1>
+    <h1 class="nhsuk-heading-l">{% if visiblePageName %}{{ visiblePageName }}{% else %}{{ pageName }}{% endif %}</h1>
 
     {# Hide help content if the issue has been resubmitted #}
     {% if data.status == "rejected" %}
