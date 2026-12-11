@@ -1,4 +1,8 @@
 // Import NHS.UK frontend library
+@use "nhsuk-frontend/dist/nhsuk/core/settings" with (
+  $nhsuk-assets-path: "/nhsuk-frontend/assets/"
+);
+
 @import "nhsuk-frontend/dist/nhsuk";
 @import "../../../node_modules/@x-govuk/govuk-prototype-components/src/x-govuk";
 
