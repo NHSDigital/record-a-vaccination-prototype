@@ -1,7 +1,7 @@
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
 
-    <h1 class="nhsuk-heading-l">{{ pageName }}</h1>
+    <h1 class="nhsuk-heading-l">{% if visiblePageName %}{{ visiblePageName }}{% else %}{{ pageName }}{% endif %}</h1>
 
     {# Hide help content if the issue has been resubmitted #}
     {% if data.status == "rejected" %}
@@ -29,7 +29,7 @@
     {% endif %}
 
     {% call details({summary: "What is a deposit ID?"}) %}
-    <p>A deposit ID is set before RAVS sends the claim to NHSBSA.</p>
+    <p>A deposit ID is a unique code for each claim sent to NHSBSA from RAVS. NHSBSA may ask for it if you contact them about a claim.</p>
     {% endcall %}
 
   </div>
