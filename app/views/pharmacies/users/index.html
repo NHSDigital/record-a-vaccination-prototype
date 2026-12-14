@@ -91,11 +91,12 @@
 
       {% if activeTab == "admin" %}
         {% if groupAdministrators and (groupAdministrators | length) > 0 %}
-          <table class="nhsuk-table nhsuk-table-responsive" role="table">
+          <table class="nhsuk-table nhsuk-table-responsive nhsuk-table--sortable" role="table" data-module="nhsuk-table">
+            <caption class="nhsuk-u-visually-hidden">Column headers are sortable</caption>
             <thead class="nhsuk-table__head" role="rowgroup">
               <tr class="nhsuk-table__row" role="row">
-                <th class="nhsuk-table__header" scope="col">Name</th>
-                <th class="nhsuk-table__header" scope="col">Email</th>
+                <th class="nhsuk-table__header" scope="col" data-sort aria-sort="ascending">Name</th>
+                <th class="nhsuk-table__header" scope="col" data-sort>Email</th>
                 {% if (groupAdministrators | length) >= 2 %}
                   <th class="nhsuk-table__header" scope="col">Actions</th>
                 {% endif %}
@@ -103,13 +104,14 @@
             </thead>
             <tbody class="nhsuk-table__body" role="rowgroup">
               {% for user in groupAdministrators %}
+                {% set userName = user.firstName + " " + user.lastName %}
                 <tr class="nhsuk-table__row" role="row">
-                  <td class="nhsuk-table__cell">
+                  <td class="nhsuk-table__cell" data-sort-value="{{ userName }}">
                     <span class="nhsuk-table-responsive__heading">Name</span>
                     {{ user.firstName }}
                     {{ user.lastName }}
                   </td>
-                  <td class="nhsuk-table__cell">
+                  <td class="nhsuk-table__cell" data-sort-value="{{ user.email }}">
                     <span class="nhsuk-table-responsive__heading">Email</span>
                     {{ user.email }}
                   </td>
