@@ -287,7 +287,6 @@ module.exports = router => {
     const companyId = res.locals.currentOrganisation.id
     const perPage = 20
     const requestedPage = parseInt(req.query.page, 10) || 1
-    const activeTab = req.query.tab === 'admin' ? 'admin' : 'individual'
     const deactivatedGroupAdminId = req.query.deactivatedGroupAdminId
     const deactivatedUserId = req.query.deactivatedUserId
     const deactivatedFromPharmacyId = req.query.deactivatedFromPharmacyId
@@ -340,6 +339,7 @@ module.exports = router => {
     })
 
     const totalUsers = users.length
+    const activeTab = totalUsers === 0 || req.query.tab === 'admin' ? 'admin' : 'individual'
     const pharmacySearch = String(req.query.pharmacySearch || '').trim()
 
     if (pharmacySearch) {

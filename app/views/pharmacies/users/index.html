@@ -71,22 +71,24 @@
         href: "/pharmacies/users/new"
       }) }}
 
-      {{ appSecondaryNavigation({
-        visuallyHiddenTitle: "Secondary menu",
-        classes: "nhsuk-u-margin-bottom-5",
-        items:
-        [
-        {
+      {% set usersNavigationItems = [] %}
+      {% if totalUsers > 0 %}
+        {% set usersNavigationItems = (usersNavigationItems.push({
           text: "Users at individual pharmacies (" + totalUsers + ")",
           href: "/pharmacies/users?tab=individual",
           current: (activeTab == "individual")
-        },
-        {
-          text: "Group administrators (" + (groupAdministrators | length) + ")",
-          href: "/pharmacies/users?tab=admin",
-          current: (activeTab == "admin")
-        }
-        ]
+        }), usersNavigationItems) %}
+      {% endif %}
+      {% set usersNavigationItems = (usersNavigationItems.push({
+        text: "Group administrators (" + (groupAdministrators | length) + ")",
+        href: "/pharmacies/users?tab=admin",
+        current: (activeTab == "admin")
+      }), usersNavigationItems) %}
+
+      {{ appSecondaryNavigation({
+        visuallyHiddenTitle: "Secondary menu",
+        classes: "nhsuk-u-margin-bottom-5",
+        items: usersNavigationItems
       }) }}
 
       {% if activeTab == "admin" %}
@@ -149,9 +151,7 @@
                 }
               }) }}
           </form>
-        {% endif %}
 
-        {% if users and (users | length) > 0 %}
           <div role="status" aria-live="polite" class="nhsuk-u-margin-top-5">
             <p id="users-results-caption" data-total-results="{{ totalResults }}"
               data-results-start="{{ resultsStart }}" data-results-end="{{ resultsEnd }}"
@@ -159,7 +159,9 @@
               Showing {{ resultsStart }} to {{ resultsEnd }} of {{ totalResults }} users
             </p>
           </div>
+        {% endif %}
 
+        {% if users and (users | length) > 0 %}
           <div id="users-table-results">
             <table class="nhsuk-table nhsuk-table-responsive nhsuk-table--sortable" id="pharmacies-table-data" role="table" data-module="nhsuk-table">
               <caption class="nhsuk-u-visually-hidden">Column headers are sortable</caption>
@@ -214,8 +216,6 @@
         {% else %}
           {% if pharmacySearch %}
             <p>No results found</p>
-          {% else %}
-            <p>No users added to individual pharmacies yet.</p>
           {% endif %}
         {% endif %}
       {% endif %}
