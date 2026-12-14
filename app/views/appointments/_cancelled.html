@@ -52,11 +52,13 @@
       <td class="nhsuk-table__cell">
         <span class="nhsuk-table-responsive__heading">Cancellation reason</span>
         {% if appointment.cancelled.reason == "patient" %}
-          By patient
+          Cancelled by patient
         {% elif appointment.cancelled.reason == "organisation" %}
-          By site
+          Cancelled by site
         {% elif appointment.cancelled.reason == "auto" %}
           Already vaccinated
+        {% elif appointment.cancelled.reason == "rescheduled" %}
+          Rescheduled by patient
         {% endif %}
       </td>
     </tr>
