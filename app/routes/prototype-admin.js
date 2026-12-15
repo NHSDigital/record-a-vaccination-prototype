@@ -24,7 +24,7 @@ const SIGN_IN_USERS = [
     email: 'graham.wallace@nhs.net',
     orgId: 'RWP',
     role: 'Recorder',
-    orgDescription: '21 NHS Trusts'
+    orgDescription: '21 NHS Trusts (including RWP, RXX, RAP)'
   },
   {
     id: '2058253531',
