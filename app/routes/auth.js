@@ -230,8 +230,15 @@ module.exports = router => {
 
       res.redirect(getDefaultLandingPath(data, selectedOrganisationId))
     } else {
+      const userOrganisationIds = user.organisations.map((organisation) => organisation.id)
+      const organisations = data.organisations.filter((organisation) => userOrganisationIds.includes(organisation.id))
 
-      res.redirect('/auth/select-organisation')
+      res.render('auth/select-organisation', {
+        organisations,
+        error: {
+          code: 'required'
+        }
+      })
     }
   })
 

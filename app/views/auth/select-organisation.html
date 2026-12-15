@@ -7,10 +7,19 @@
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-two-thirds">
       
-    {% if error %}
+    {% if error and error.code == 'required' %}
+      {% set organisationSelectionErrorMessage = 'Select an organisation' %}
+    {% endif %}
+
+    {% if organisationSelectionErrorMessage %}
       {{ errorSummary({
         titleText: "There is a problem",
-        errorList: [error]
+        errorList: [
+          {
+            text: organisationSelectionErrorMessage,
+            href: "#organisation-id-1"
+          }
+        ]
       }) }}
     {% endif %}
 
@@ -63,11 +72,12 @@
 
       <div {% if showOrganisationSearch %} class="app-scrollable-container"{% endif %}>
       {{ radios({
+        idPrefix: "organisation-id",
         name: "organisationId",
         value: data.currentOrganisationId,
         errorMessage: {
-          text: error.text
-        } if error,
+          text: organisationSelectionErrorMessage
+        } if organisationSelectionErrorMessage,
         items: items
       }) }}
       </div>
