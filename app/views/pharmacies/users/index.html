@@ -64,7 +64,7 @@
 
       <h1 class="nhsuk-heading-l">Users</h1>
 
-      <p>Add a new user or change the permissions of an existing user.</p>
+      <p>Add a new user or view existing users.</p>
 
       {{ button({
         text: "Add user",
@@ -100,7 +100,7 @@
                 <th class="nhsuk-table__header" scope="col" data-sort aria-sort="ascending">Name</th>
                 <th class="nhsuk-table__header" scope="col" data-sort>Email</th>
                 {% if (groupAdministrators | length) >= 2 %}
-                  <th class="nhsuk-table__header" scope="col">Actions</th>
+                  <th class="nhsuk-table__header" scope="col">Action</th>
                 {% endif %}
               </tr>
             </thead>
@@ -119,7 +119,7 @@
                   </td>
                   {% if (groupAdministrators | length) >= 2 %}
                     <td class="nhsuk-table__cell">
-                      <span class="nhsuk-table-responsive__heading">Actions</span>
+                      <span class="nhsuk-table-responsive__heading">Action</span>
                       <a href="/pharmacies/{{ currentOrganisation.id }}/users/{{ user.id }}/deactivate-from-group">Deactivate<span class="nhsuk-u-visually-hidden">
                           {{ user.firstName }}
                           {{ user.lastName }}</span></a>
@@ -170,7 +170,7 @@
                   <th class="nhsuk-table__header" scope="col" data-sort aria-sort="ascending">Name</th>
                   <th class="nhsuk-table__header" scope="col" data-sort>Email</th>
                   <th class="nhsuk-table__header" scope="col" data-sort>Pharmacies</th>
-                  <th class="nhsuk-table__header" scope="col">Actions</th>
+                  <th class="nhsuk-table__header" scope="col">Action</th>
                 </tr>
               </thead>
               <tbody class="nhsuk-table__body" role="rowgroup">
@@ -191,8 +191,8 @@
                       {{ userPharmacyCounts[user.id] or 0 }}
                     </td>
                     <td class="nhsuk-table__cell">
-                      <span class="nhsuk-table-responsive__heading">Actions</span>
-                      <a href="/pharmacies/users/{{ user.id }}">Manage<span class="nhsuk-u-visually-hidden">
+                      <span class="nhsuk-table-responsive__heading">Action</span>
+                      <a href="/pharmacies/users/{{ user.id }}">View <span class="nhsuk-u-visually-hidden">
                           {{ user.firstName }}
                           {{ user.lastName }}</span></a>
                     </td>
