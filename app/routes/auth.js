@@ -215,7 +215,7 @@ module.exports = router => {
 
   router.post('/select-organisation', (req, res) => {
     const data = req.session.data
-    const selectedOrganisationId = data.organisationId
+    const selectedOrganisationId = req.body.organisationId
     const email = data.email
     const user = data.users.find((user) => user.email === email)
 
