@@ -157,6 +157,11 @@
 {% set organisationLabelLimit = 20 if data.previousOrganisationId else 30 %}
 {% set organisationCodeSuffix = " (" + currentOrganisation.id + ")" if currentOrganisation and currentOrganisation.id else "" %}
 {% set organisationNameLimit = organisationLabelLimit - (organisationCodeSuffix | length) %}
+{% set showAccountOrganisation = currentOrganisation and (
+  not currentUser or
+  (currentUser.organisations | length) <= 1 or
+  organisationSetting
+) %}
 
 {% set organisationHtml %}
   {{ currentOrganisation.name | truncate(organisationNameLimit if organisationNameLimit > 1 else 1) }}{{ organisationCodeSuffix }}
@@ -181,7 +186,7 @@
       } if currentUser,
       {
         html: organisationHtml
-      } if currentOrganisation,
+      } if showAccountOrganisation,
       {
         href: '/sign-out',
         text: 'Log out'
