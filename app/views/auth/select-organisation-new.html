@@ -2,18 +2,12 @@
 
 {% set pageName = "Choose your organisation" %}
 
-{% block beforeContent %}
-  {{ backLink({
-    href: "#"
-  }) }}
-{% endblock %}
-
 {% block content %}
 
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-two-thirds">
 
-      <form action="#" method="post">
+      <form action="/select-organisation" method="post">
 
         {% call fieldset({
           legend: {
