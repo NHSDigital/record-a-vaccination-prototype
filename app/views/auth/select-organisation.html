@@ -30,6 +30,8 @@
 
       {% endfor %}
 
+      {% set showOrganisationSearch = (organisations | length) >= 20 %}
+
       {% call fieldset({
           legend: {
             heading: pageName,
@@ -37,6 +39,7 @@
           }
         }) %}
 
+        {% if showOrganisationSearch %}
         {{ input({
           id: "pharmacy-search",
           name: "pharmacySearch",
@@ -56,8 +59,9 @@
         }) }}
         
         <p class="nhsuk-body" role="status" aria-live="polite" data-radios-filter-result-count id="results-count">{{ organisations | length }} {{ "result" if (organisations | length) == 1 else "results" }}</p>
+        {% endif %}
 
-      <div class="app-scrollable-container">
+      <div {% if showOrganisationSearch %} class="app-scrollable-container"{% endif %}>
       {{ radios({
         name: "organisationId",
         value: data.currentOrganisationId,
