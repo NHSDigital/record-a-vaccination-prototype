@@ -39,7 +39,7 @@
 
       {% endfor %}
 
-      {% set showOrganisationSearch = (organisations | length) >= 20 %}
+      {% set showOrganisationSearch = (organisations | length) >= 10 %}
 
       {% call fieldset({
           legend: {
