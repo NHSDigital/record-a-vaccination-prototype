@@ -101,23 +101,25 @@
               <th class="nhsuk-table__header" scope="col">Permission level</th>
               <th class="nhsuk-table__header" scope="col">Vaccinator</th>
               <th class="nhsuk-table__header" scope="col">Status</th>
-              <th class="nhsuk-table__header" scope="col"><span class="nhsuk-u-visually-hidden">Actions</span></th>
+              {# Temporarily hidden these actions for the MVP #}
+              {# <th class="nhsuk-table__header" scope="col"><span class="nhsuk-u-visually-hidden">Actions</span></th> #}
             </tr>
           </thead>
           <tbody class="nhsuk-table__body">
             {% for role in pharmacyRoles %}
               <tr class="nhsuk-table__row">
-                <td class="nhsuk-table__cell">{{ role.pharmacy.name }} ({{ role.pharmacy.id }})</td>
+                <td class="nhsuk-table__cell"><a href="/pharmacies/{{ role.pharmacy.id }}">{{ role.pharmacy.name }} ({{ role.pharmacy.id }})</a></td>
                 <td class="nhsuk-table__cell">{{ role.permissionLevel }}</td>
                 <td class="nhsuk-table__cell">{{ "Yes" if role.vaccinator else "No" }}</td>
                 <td class="nhsuk-table__cell">{{ role.status }}</td>
-                <td class="nhsuk-table__cell" style="white-space: nowrap;">
+                {# Temporarily hidden these actions for the MVP #}
+                {# <td class="nhsuk-table__cell" style="white-space: nowrap;">
                   <a href="/pharmacies/{{ role.pharmacy.id }}/users/{{ user.id }}/change?from=user">Change<span class="nhsuk-u-visually-hidden"> permission level at {{ role.pharmacy.name }}</span></a>
                   {% if role.status != 'Deactivated' %}
                     &nbsp;
                     <a href="/pharmacies/{{ role.pharmacy.id }}/users/{{ user.id }}/deactivate-from-pharmacy?from=user">Deactivate<span class="nhsuk-u-visually-hidden"> from {{ role.pharmacy.name }}</span></a>
                   {% endif %}
-                </td>
+                </td> #}
               </tr>
             {% endfor %}
           </tbody>
@@ -129,7 +131,11 @@
             href: "/pharmacies/users/" + user.id + "/add-to",
             classes: "nhsuk-button--secondary"
           }) }}
+
+          <a href="#" class="nhsuk-link">Deactivate from all pharmacies</a>
         </div>
+
+
       {% else %}
         <p>This user is not currently added to any individual pharmacies.</p>
 
