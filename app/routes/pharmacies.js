@@ -1503,6 +1503,8 @@ module.exports = router => {
   router.get('/pharmacies/users/:id',(req, res) => {
     const data = req.session.data
     const id = req.params.id
+    const perPage = 20
+    const requestedPage = parseInt(req.query.page, 10) || 1
     const user = data.users.find((user) => user.id === id)
     const companyId = res.locals.currentOrganisation.id
 
@@ -1549,9 +1551,40 @@ module.exports = router => {
       })
       .filter((role) => role.pharmacy && role.pharmacy.companyId === companyId)
 
+    const totalPages = Math.max(1, Math.ceil(pharmacyRoles.length / perPage))
+    const page = Math.min(Math.max(requestedPage, 1), totalPages)
+    const indexStartFrom = (page - 1) * perPage
+    const pharmacyRolesOnPage = pharmacyRoles.slice(indexStartFrom, indexStartFrom + perPage)
+    const userPageUrl = (pageNumber) => `/pharmacies/users/${id}?page=${pageNumber}`
+    const paginationItems = []
+    let lastPageAdded = 0
+
+    for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) {
+      if (pageNumber === 1 || pageNumber === totalPages || Math.abs(pageNumber - page) <= 1) {
+        if (lastPageAdded && pageNumber - lastPageAdded > 1) {
+          paginationItems.push({ellipsis: true})
+        }
+
+        paginationItems.push({
+          number: pageNumber,
+          href: userPageUrl(pageNumber),
+          current: pageNumber === page
+        })
+        lastPageAdded = pageNumber
+      }
+    }
+
+    const previousPageUrl = page > 1 ? userPageUrl(page - 1) : undefined
+    const nextPageUrl = page < totalPages ? userPageUrl(page + 1) : undefined
+
     res.render('pharmacies/users/manage-ind-user', {
       user,
-      pharmacyRoles,
+      pharmacyRoles: pharmacyRolesOnPage,
+      page,
+      totalPages,
+      paginationItems,
+      previousPageUrl,
+      nextPageUrl,
       addedToPharmacy,
       addedToPharmacies,
       deactivatedFromPharmacy,
