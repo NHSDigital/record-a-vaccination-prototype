@@ -49,7 +49,7 @@
           }) }}
         {% endif %}
 
-        <div class="app-scrollable-container">
+        <div {% if (pharmacies | length) > 10 %}class="app-scrollable-container"{% endif %}>
           {{ checkboxes({
             id: "pharmacy-ids",
             name: "addToPharmacyIds",
