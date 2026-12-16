@@ -25,7 +25,7 @@ module.exports = [
     id: "RBS",
     name: "Alder Hey Children's NHS Foundation Trust",
     address: {
-      line1: "Alder hey hospital",
+      line1: "Alder Hey Hospital",
       town: "Liverpool",
       postcode: "L12 2AP"
     },
@@ -46,7 +46,7 @@ module.exports = [
     id: "RM9",
     name: "Alexandra Healthcare NHS Trust",
     address: {
-      line1: "The alexandra hospital",
+      line1: "The Alexandra Hospital",
       town: "Redditch",
       postcode: "B98 7UB"
     },
@@ -67,7 +67,7 @@ module.exports = [
     id: "RCL",
     name: "Allington NHS Trust",
     address: {
-      line1: "Allington house",
+      line1: "Allington House",
       town: "Ipswich",
       postcode: "IP4 9LE"
     },
@@ -88,7 +88,7 @@ module.exports = [
     id: "RHN",
     name: "Andover District Community Healthcare NHS Trust",
     address: {
-      line1: "Charlton road",
+      line1: "Charlton Road",
       town: "Andover",
       postcode: "SP10 3LB"
     },
@@ -109,7 +109,7 @@ module.exports = [
     id: "RTK",
     name: "Ashford and St Peter's Hospitals NHS Foundation Trust",
     address: {
-      line1: "St peters hospital",
+      line1: "St Peter's Hospital",
       town: "Chertsey",
       postcode: "KT16 0PZ"
     },
@@ -134,7 +134,7 @@ module.exports = [
     id: "RCY",
     name: "Ashford Hospital NHS Trust",
     address: {
-      line1: "Ashford hospital",
+      line1: "Ashford Hospital",
       town: "Ashford",
       postcode: "TW15 3AA"
     },
@@ -152,7 +152,7 @@ module.exports = [
     id: "RVN",
     name: "Avon and Wiltshire Mental Health Partnership NHS Trust",
     address: {
-      line1: "Bath nhs house",
+      line1: "Bath NHS House",
       town: "Bath",
       postcode: "BA1 3QE"
     },
@@ -170,7 +170,7 @@ module.exports = [
     id: "RF4",
     name: "Barking, Havering and Redbridge University Hospitals NHS Trust",
     address: {
-      line1: "Queens hospital",
+      line1: "Queens Hospital",
       town: "Romford",
       postcode: "RM7 0AG"
     },
@@ -206,7 +206,7 @@ module.exports = [
     id: "RCZ",
     name: "Barnet Community Healthcare NHS Trust",
     address: {
-      line1: "Trust hq",
+      line1: "Trust HQ",
       town: "Barnet",
       postcode: "EN5 5TS"
     },
@@ -242,7 +242,7 @@ module.exports = [
     id: "RCN",
     name: "Barnsley Community and Priority Services NHS Trust",
     address: {
-      line1: "Kendray hospital",
+      line1: "Kendray Hospital",
       town: "Barnsley",
       postcode: "S70 3RD"
     },
@@ -260,7 +260,7 @@ module.exports = [
     id: "RFF",
     name: "Barnsley Hospital NHS Foundation Trust",
     address: {
-      line1: "Gawber road",
+      line1: "Gawber Road",
       town: "Barnsley",
       postcode: "S75 2EP"
     },
@@ -297,7 +297,7 @@ module.exports = [
     id: "RNJ",
     name: "Barts and the London NHS Trust",
     address: {
-      line1: "Trust offices, whitechapel",
+      line1: "Trust offices, Whitechapel",
       town: "London",
       postcode: "E1 1BB"
     },
@@ -312,7 +312,7 @@ module.exports = [
     id: "R1H",
     name: "Barts Health NHS Trust",
     address: {
-      line1: "The Royal London hospital",
+      line1: "The Royal London Hospital",
       town: "London",
       postcode: "E1 2ES"
     },
@@ -325,9 +325,9 @@ module.exports = [
   },
   {
     id: "RDD",
-    name: "Basildon and thurrock University Hospitals NHS Foundation Trust",
+    name: "Basildon and Thurrock University Hospitals NHS Foundation Trust",
     address: {
-      line1: "Basildon hospital",
+      line1: "Basildon Hospital",
       town: "Basildon",
       postcode: "SS16 5NL"
     },
@@ -340,9 +340,9 @@ module.exports = [
   },
   {
     id: "RCP",
-    name: "Bassetlaw hospital and Community Health services NHS Trust",
+    name: "Bassetlaw Hospital and Community Health Services NHS Trust",
     address: {
-      line1: "Barrowby house",
+      line1: "Barrowby House",
       town: "Worksop",
       postcode: "S81 0JN"
     },
@@ -6642,7 +6642,7 @@ module.exports = [
     id: "RXX",
     name: "Surrey and Borders Partnership NHS Foundation Trust",
     address: {
-      line1: "18 Mole Business park",
+      line1: "18 Mole Business Park",
       town: "Leatherhead",
       postcode: "KT22 7AD"
     },

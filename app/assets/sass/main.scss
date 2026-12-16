@@ -1,3 +1,5 @@
+$nhsuk-assets-path: "/nhsuk-frontend/assets/";
+
 // Import NHS.UK frontend library
 @use "nhsuk-frontend/dist/nhsuk/core/settings" with (
   $nhsuk-assets-path: "/nhsuk-frontend/assets/"

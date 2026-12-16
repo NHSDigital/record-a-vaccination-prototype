@@ -28,8 +28,16 @@ export class RadiosFilter extends Component {
 
     this.$form = this.$root.closest('fieldset') || this.$root.closest('form') || document.body
     this.$radioItems = this.$form.querySelectorAll('.nhsuk-radios__item')
+    this.$resultCount = this.$form.querySelector('[data-radios-filter-result-count]')
+    this.$scrollableContainer = this.$form.querySelector('.app-scrollable-container')
 
     this.$root.addEventListener('input', () => this.filter())
+    // prevent Enter from submitting forms for all search inputs using this filter
+    this.$root.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault()
+      }
+    })
   }
 
   /**
@@ -38,10 +46,7 @@ export class RadiosFilter extends Component {
   filter() {
     const searchTerm = this.$root.value.toLowerCase().trim()
     const searchWords = searchTerm.split(/[\s.@()]+/).filter(word => word.length > 0)
-
-    console.log('Filtering radios with search term:', searchTerm)
-
-    console.log('Radio items:', this.$radioItems)
+    let visibleItems = 0
 
     this.$radioItems.forEach(($item) => {
       const $label = $item.querySelector('.nhsuk-radios__label')
@@ -50,7 +55,9 @@ export class RadiosFilter extends Component {
       if (!$label || !$radio) return
 
       // Skip items marked as excluded from filtering (e.g. "add new" options)
-      if ($radio.hasAttribute('data-no-filter')) return
+      if ($radio.hasAttribute('data-no-filter')) {
+        return
+      }
 
       const $hint = $item.querySelector('.nhsuk-radios__hint')
       const labelText = $label.textContent.toLowerCase()
@@ -63,9 +70,19 @@ export class RadiosFilter extends Component {
 
       if (matches) {
         $item.removeAttribute('hidden')
+        visibleItems++
       } else {
         $item.setAttribute('hidden', '')
       }
     })
+
+    if (this.$resultCount) {
+      this.$resultCount.textContent =
+        visibleItems === 1 ? '1 result' : `${visibleItems} results`
+    }
+
+    if (this.$scrollableContainer) {
+      this.$scrollableContainer.toggleAttribute('hidden', visibleItems === 0 && searchWords.length > 0)
+    }
   }
 }
