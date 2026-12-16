@@ -41,12 +41,14 @@
             },
             classes: "nhsuk-input--width-20",
             attributes: {
-              "data-module": "app-checkbox-filter"
+              "data-module": "app-checkbox-filter",
+              "aria-describedby": "results-count"
             },
             formGroup: {
               classes: "nhsuk-u-margin-bottom-4"
             }
           }) }}
+          <p class="nhsuk-body" role="status" aria-live="polite" data-checkbox-filter-result-count id="results-count">{{ pharmacies | length }} {{ "result" if (pharmacies | length) == 1 else "results" }}</p>
         {% endif %}
 
         <div {% if (pharmacies | length) > 5 %}class="app-scrollable-container"{% endif %}>
