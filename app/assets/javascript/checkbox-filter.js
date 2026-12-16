@@ -29,6 +29,7 @@ export class CheckboxFilter extends Component {
     this.$form = this.$root.closest('form') || this.$root.closest('fieldset') || document.body
     this.$checkboxItems = this.$form.querySelectorAll('.nhsuk-checkboxes__item')
     this.$resultCount = this.$form.querySelector('[data-checkbox-filter-result-count]')
+    this.$scrollableContainer = this.$form.querySelector('.app-scrollable-container')
 
     this.$root.addEventListener('input', () => this.filter())
     this.$root.addEventListener('keydown', (event) => {
@@ -73,6 +74,10 @@ export class CheckboxFilter extends Component {
     if (this.$resultCount) {
       this.$resultCount.textContent =
         visibleItems === 1 ? '1 result' : `${visibleItems} results`
+    }
+
+    if (this.$scrollableContainer) {
+      this.$scrollableContainer.toggleAttribute('hidden', visibleItems === 0 && searchWords.length > 0)
     }
   }
 }
