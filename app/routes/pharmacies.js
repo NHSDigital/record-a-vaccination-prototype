@@ -1192,13 +1192,12 @@ module.exports = router => {
       })
     }
 
-    res.redirect(`/pharmacies/users/${userId}/add-to-select-pharmacies-check`)
+    res.redirect(`/pharmacies/users/${userId}/add-to-permission-level`)
   })
 
   router.get('/pharmacies/users/:id/add-to-select-pharmacies-check', (req, res) => {
     const data = req.session.data
     const userId = req.params.id
-    const user = data.users.find(user => user.id === userId)
 
     const selectedPharmacyIds = data.addToPharmacyIds
       ? (Array.isArray(data.addToPharmacyIds) ? data.addToPharmacyIds : [data.addToPharmacyIds])
@@ -1208,16 +1207,7 @@ module.exports = router => {
       return res.redirect(`/pharmacies/users/${userId}/add-to`)
     }
 
-    if (selectedPharmacyIds.length === 1) {
-      return res.redirect(`/pharmacies/users/${userId}/add-to-permission-level`)
-    }
-
-    const pharmacies = data.organisations.filter((organisation) => selectedPharmacyIds.includes(organisation.id))
-
-    res.render('pharmacies/users/add-to-select-pharmacies-check', {
-      user,
-      pharmacies
-    })
+    res.redirect(`/pharmacies/users/${userId}/add-to-permission-level`)
   })
 
   router.get('/pharmacies/users/:id/add-to-select-pharmacies-check/remove/:pharmacyId', (req, res) => {
