@@ -525,6 +525,27 @@ module.exports = router => {
     })
   })
 
+  router.post('/pharmacies/users/new-select-pharmacies-check', (req, res) => {
+    const data = req.session.data
+    const pharmacyIds = data.pharmacyIds
+      ? (Array.isArray(data.pharmacyIds) ? data.pharmacyIds : [data.pharmacyIds])
+      : []
+
+    if (pharmacyIds.length === 0) {
+      const companyId = res.locals.currentOrganisation.id
+      const pharmacies = data.organisations.filter((organisation) => organisation.companyId === companyId)
+
+      return res.render('pharmacies/users/new-select-pharmacies', {
+        pharmacies,
+        error: {
+          code: 'required'
+        }
+      })
+    }
+
+    res.redirect('/pharmacies/users/new-permission-level')
+  })
+
   router.get('/pharmacies/users/new-select-pharmacies-check',(req, res) => {
     const data = req.session.data
     const pharmacyIds = data.pharmacyIds || []
@@ -533,17 +554,7 @@ module.exports = router => {
       return res.redirect('/pharmacies/users/new-select-pharmacies')
     }
 
-    if (pharmacyIds.length === 1) {
-      return res.redirect('/pharmacies/users/new-permission-level')
-    }
-
-    // Get pharmacies selected on previous page
-    const pharmacies = data.organisations.filter((organisation) => pharmacyIds.includes(organisation.id))
-
-
-    res.render('pharmacies/users/new-select-pharmacies-check', {
-      pharmacies
-    })
+    res.redirect('/pharmacies/users/new-permission-level')
   })
 
   router.get('/pharmacies/users/new-select-pharmacies-check/remove/:pharmacyId', (req, res) => {
