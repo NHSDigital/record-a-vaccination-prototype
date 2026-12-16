@@ -55,6 +55,114 @@ module.exports = [
         "permissionLevel": "Recorder",
         "status": "Active",
         "vaccinator": true
+      },
+      {
+        "id": "RCF",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RBS",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RM9",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RCL",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RHN",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RTK",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RCY",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RVN",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RF4",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RVL",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RCZ",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RRP",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RCN",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RFF",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RNJ",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "R1H",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RDD",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
+      },
+      {
+        "id": "RCP",
+        "permissionLevel": "Recorder",
+        "status": "Active",
+        "vaccinator": true
       }
     ],
     "firstName": "Graham",
