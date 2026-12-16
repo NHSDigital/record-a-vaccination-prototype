@@ -30,6 +30,11 @@ export class CheckboxFilter extends Component {
     this.$checkboxItems = this.$form.querySelectorAll('.nhsuk-checkboxes__item')
 
     this.$root.addEventListener('input', () => this.filter())
+    this.$root.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault()
+      }
+    })
   }
 
   /**
