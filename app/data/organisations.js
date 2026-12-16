@@ -297,7 +297,7 @@ module.exports = [
     id: "RNJ",
     name: "Barts and the London NHS Trust",
     address: {
-      line1: "Trust offices, Hhitechapel",
+      line1: "Trust offices, Whitechapel",
       town: "London",
       postcode: "E1 1BB"
     },
