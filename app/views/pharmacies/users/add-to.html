@@ -48,6 +48,30 @@
         }
       }) %}
 
+        {% if (pharmacies | length) > 1 %}
+          {{ checkboxes({
+            idPrefix: "add-to-pharmacy-select-all",
+            name: "addToPharmacyIds",
+            values: data.addToPharmacyIds,
+            formGroup: {
+              classes: "nhsuk-u-margin-bottom-4"
+            },
+            items: [
+              {
+                text: "All " + (pharmacies | length) + " pharmacies",
+                value: "",
+                attributes: {
+                  "data-module": "app-checkbox-select-all",
+                  "data-select-all": "true"
+                }
+              },
+              {
+                divider: "or"
+              }
+            ]
+          }) }}
+        {% endif %}
+
         {% if (pharmacies | length) > 10 %}
           {{ input({
             id: "pharmacy-search",
@@ -62,7 +86,7 @@
               "aria-describedby": "results-count"
             },
             formGroup: {
-              classes: "nhsuk-u-margin-bottom-4"
+              classes: "nhsuk-u-margin-bottom-2"
             }
           }) }}
           <p class="nhsuk-body" role="status" aria-live="polite" data-checkbox-filter-result-count id="results-count">{{ pharmacies | length }} {{ "result" if (pharmacies | length) == 1 else "results" }}</p>
