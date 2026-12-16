@@ -22,7 +22,11 @@
           <h3 class="nhsuk-notification-banner__heading">
             User updated
           </h3>
+          {% if  (addedToPharmacies | length) > 5 %}
+            <p>{{ user.firstName }} {{ user.lastName }} has been added to {{ addedToPharmacies | length }} pharmacies.
+          {% else %}
           <p>{{ user.firstName }} {{ user.lastName }} has been added to {{ addedToPharmaciesWithOds | formatList }}.</p>
+          {% endif %}
         {% endset %}
 
         {{ notificationBanner({
@@ -126,11 +130,13 @@
         </table>
 
         <div class="nhsuk-button-group">
-          {{ button({
-            text: "Add to another pharmacy",
-            href: "/pharmacies/users/" + user.id + "/add-to",
-            classes: "nhsuk-button--secondary"
-          }) }}
+          {% if hasPharmaciesAvailableToAdd %}
+            {{ button({
+              text: "Add to another pharmacy",
+              href: "/pharmacies/users/" + user.id + "/add-to",
+              classes: "nhsuk-button--secondary"
+            }) }}
+          {% endif %}
 
           <a href="#" class="nhsuk-link">Deactivate from all pharmacies</a>
         </div>
@@ -139,11 +145,13 @@
       {% else %}
         <p>This user is not currently added to any individual pharmacies.</p>
 
-        {{ button({
-          text: "Add to a pharmacy",
-          href: "/pharmacies/users/" + user.id + "/add-to",
-          classes: "nhsuk-button--secondary"
-        }) }}
+        {% if hasPharmaciesAvailableToAdd %}
+          {{ button({
+            text: "Add to a pharmacy",
+            href: "/pharmacies/users/" + user.id + "/add-to",
+            classes: "nhsuk-button--secondary"
+          }) }}
+        {% endif %}
       {% endif %}
     </div>
   </div>

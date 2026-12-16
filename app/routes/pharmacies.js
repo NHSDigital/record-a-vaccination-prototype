@@ -1531,6 +1531,10 @@ module.exports = router => {
     }
 
     const totalPharmaciesAtOrganisation = data.organisations.filter(organisation => organisation.companyId === companyId).length
+    const userOrganisationIds = (user.organisations || []).map(organisation => organisation.id)
+    const hasPharmaciesAvailableToAdd = data.organisations.some((organisation) =>
+      organisation.companyId === companyId && !userOrganisationIds.includes(organisation.id)
+    )
 
     const pharmacyRoles = (user.organisations || [])
       .filter((role) => role.permissionLevel !== 'Group administrator')
@@ -1553,7 +1557,8 @@ module.exports = router => {
       deactivatedFromPharmacy,
       deactivatedFromAllPharmacies,
       deactivatedFromAllCount,
-      totalPharmaciesAtOrganisation
+      totalPharmaciesAtOrganisation,
+      hasPharmaciesAvailableToAdd
     })
   })
 
