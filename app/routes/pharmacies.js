@@ -1168,6 +1168,33 @@ module.exports = router => {
     })
   })
 
+  router.post('/pharmacies/users/:id/add-to-select-pharmacies-check', (req, res) => {
+    const data = req.session.data
+    const userId = req.params.id
+    const selectedPharmacyIds = data.addToPharmacyIds
+      ? (Array.isArray(data.addToPharmacyIds) ? data.addToPharmacyIds : [data.addToPharmacyIds])
+      : []
+
+    if (selectedPharmacyIds.length === 0) {
+      const user = data.users.find(user => user.id === userId)
+      const companyId = res.locals.currentOrganisation.id
+      const pharmacyIdsThatUserAlreadyHasAccessTo = user.organisations.map(organisation => organisation.id)
+      const pharmacies = data.organisations.filter((organisation) =>
+        organisation.companyId === companyId && !pharmacyIdsThatUserAlreadyHasAccessTo.includes(organisation.id)
+      )
+
+      return res.render('pharmacies/users/add-to', {
+        user,
+        pharmacies,
+        error: {
+          code: 'required'
+        }
+      })
+    }
+
+    res.redirect(`/pharmacies/users/${userId}/add-to-select-pharmacies-check`)
+  })
+
   router.get('/pharmacies/users/:id/add-to-select-pharmacies-check', (req, res) => {
     const data = req.session.data
     const userId = req.params.id

@@ -13,6 +13,23 @@
 {% block content %}
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-three-quarters">
+
+      {% if error and error.code == 'required' %}
+        {% set pharmacySelectionErrorMessage = 'Select an organisation' %}
+      {% endif %}
+
+      {% if pharmacySelectionErrorMessage %}
+        {{ errorSummary({
+          titleText: "There is a problem",
+          errorList: [
+            {
+              text: pharmacySelectionErrorMessage,
+              href: "#addToPharmacyIds"
+            }
+          ]
+        }) }}
+      {% endif %}
+
       <form action="/pharmacies/users/{{ user.id }}/add-to-select-pharmacies-check" method="post">
 
       {% set items = [] %}
@@ -56,6 +73,9 @@
             id: "pharmacy-ids",
             name: "addToPharmacyIds",
             values: data.addToPharmacyIds,
+            errorMessage: {
+              text: pharmacySelectionErrorMessage
+            } if pharmacySelectionErrorMessage,
             items: items
           }) }}
         </div>
