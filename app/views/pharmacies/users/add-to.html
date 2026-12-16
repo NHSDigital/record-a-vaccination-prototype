@@ -31,7 +31,7 @@
         }
       }) %}
 
-        {% if (pharmacies | length) > 10 %}
+        {% if (pharmacies | length) > 5 %}
           {{ input({
             id: "pharmacy-search",
             name: "pharmacySearch",
@@ -49,7 +49,7 @@
           }) }}
         {% endif %}
 
-        <div {% if (pharmacies | length) > 10 %}class="app-scrollable-container"{% endif %}>
+        <div {% if (pharmacies | length) > 5 %}class="app-scrollable-container"{% endif %}>
           {{ checkboxes({
             id: "pharmacy-ids",
             name: "addToPharmacyIds",
