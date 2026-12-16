@@ -48,7 +48,7 @@
         }
       }) %}
 
-        {% if (pharmacies | length) > 5 %}
+        {% if (pharmacies | length) > 10 %}
           {{ input({
             id: "pharmacy-search",
             name: "pharmacySearch",
@@ -68,7 +68,7 @@
           <p class="nhsuk-body" role="status" aria-live="polite" data-checkbox-filter-result-count id="results-count">{{ pharmacies | length }} {{ "result" if (pharmacies | length) == 1 else "results" }}</p>
         {% endif %}
 
-        <div {% if (pharmacies | length) > 5 %}class="app-scrollable-container"{% endif %}>
+        <div {% if (pharmacies | length) > 10 %}class="app-scrollable-container"{% endif %}>
           {{ checkboxes({
             id: "pharmacy-ids",
             name: "addToPharmacyIds",
