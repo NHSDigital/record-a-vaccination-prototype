@@ -116,10 +116,22 @@
           <tbody class="nhsuk-table__body" role="rowgroup">
             {% for role in pharmacyRoles %}
               <tr class="nhsuk-table__row" role="row">
-                <td class="nhsuk-table__cell"><a href="/pharmacies/{{ role.pharmacy.id }}">{{ role.pharmacy.name }} ({{ role.pharmacy.id }})</a></td>
-                <td class="nhsuk-table__cell">{{ role.permissionLevel }}</td>
-                <td class="nhsuk-table__cell">{{ "Yes" if role.vaccinator else "No" }}</td>
-                <td class="nhsuk-table__cell">{{ role.status }}</td>
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Pharmacy</span>
+                  <a href="/pharmacies/{{ role.pharmacy.id }}">{{ role.pharmacy.name }} ({{ role.pharmacy.id }})</a>
+                </td>
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Permission level</span>
+                  {{ role.permissionLevel }}
+                </td>
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Vaccinator</span>
+                  {{ "Yes" if role.vaccinator else "No" }}
+                </td>
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Status</span>
+                  {{ role.status }}
+                </td>
                 {# Temporarily hidden these actions for the MVP #}
                 {# <td class="nhsuk-table__cell" style="white-space: nowrap;">
                   <a href="/pharmacies/{{ role.pharmacy.id }}/users/{{ user.id }}/change?from=user">Change<span class="nhsuk-u-visually-hidden"> permission level at {{ role.pharmacy.name }}</span></a>
