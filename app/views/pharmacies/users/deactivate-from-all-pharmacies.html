@@ -32,7 +32,11 @@
 
       {# <p>Their Okta account will remain active, so they can continue to access other services.</p> #}
 
-      {# <p>You can reactivate their account anytime.</p> #}
+      {% if (pharmacies | length) > 1 %}
+      <p>You can reactivate them at an individual pharmacy by accessing that pharmacy.</p>
+      {% else %}
+      <p>You can reactivate them by accessing that pharmacy.</p>
+      {% endif %}
 
       <form action="/pharmacies/users/{{ user.id }}/deactivate-from-all-pharmacies-answer" method="post" novalidate="true">
         {{ button({
