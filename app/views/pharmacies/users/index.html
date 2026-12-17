@@ -194,10 +194,11 @@
                       <span class="nhsuk-table-responsive__heading">Actions</span>
                       <a href="/pharmacies/users/{{ user.id }}">View<span class="nhsuk-u-visually-hidden">
                           {{ user.firstName }}
-                          {{ user.lastName }}</span></a>&nbsp;
+                          {{ user.lastName }}</span></a>
+                          {# &nbsp;
                       <a href="/pharmacies/users/{{ user.id }}/deactivate-from-all-pharmacies">Deactivate <span class="nhsuk-u-visually-hidden">
                           {{ user.firstName }}
-                          {{ user.lastName }}</span></a>
+                          {{ user.lastName }}</span></a> #}
                     </td>
                   </tr>
                 {% endfor %}
