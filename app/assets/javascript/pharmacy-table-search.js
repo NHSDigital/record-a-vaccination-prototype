@@ -11,25 +11,39 @@ document.addEventListener('DOMContentLoaded', function () {
   const table = document.getElementById('pharmacies-table-data');
   if (!table) return;
   const rows = table.querySelectorAll('tbody tr');
-  const resultsCaption = document.getElementById('pharmacies-results-caption');
+  const resultsCaption = document.getElementById('pharmacies-results-caption') || document.getElementById('users-results-caption');
   const totalRows = rows.length;
-  const totalOrganisations = Number(resultsCaption?.dataset.totalOrganisations || totalRows);
+  const totalResults = Number(resultsCaption?.dataset.totalResults || resultsCaption?.dataset.totalOrganisations || totalRows);
   const resultsStart = Number(resultsCaption?.dataset.resultsStart || (totalRows > 0 ? 1 : 0));
   const resultsEnd = Number(resultsCaption?.dataset.resultsEnd || totalRows);
+  const resultsLabel = resultsCaption?.dataset.resultsLabel || 'pharmacies';
+  const resultsRangeSeparator = resultsCaption?.dataset.resultsRangeSeparator || '-';
+  const resultsContainer = resultsLabel === 'users' ? document.getElementById('users-table-results') : null;
 
   const updateResultsCaption = function (query) {
     if (!resultsCaption) return;
 
     const visibleRows = Array.from(rows).filter(row => row.style.display !== 'none').length;
     const hasQuery = Boolean(query && query.trim());
+    const noResults = resultsLabel === 'users' && hasQuery && visibleRows === 0;
 
-    if (hasQuery) {
-      const end = visibleRows > 0 ? visibleRows : 0;
-      resultsCaption.textContent = `Showing ${visibleRows > 0 ? 1 : 0} - ${end} of ${totalOrganisations} pharmacies`;
+    if (resultsContainer) {
+      resultsContainer.hidden = noResults;
+    }
+
+    if (noResults) {
+      resultsCaption.textContent = 'No results found';
       return;
     }
 
-    resultsCaption.textContent = `Showing ${resultsStart} - ${resultsEnd} of ${totalOrganisations} pharmacies`;
+    if (hasQuery) {
+      const start = visibleRows > 0 ? (resultsLabel === 'users' ? resultsStart : 1) : 0;
+      const end = visibleRows > 0 ? start + visibleRows - 1 : 0;
+      resultsCaption.textContent = `Showing ${start} ${resultsRangeSeparator} ${end} of ${totalResults} ${resultsLabel}`;
+      return;
+    }
+
+    resultsCaption.textContent = `Showing ${resultsStart} ${resultsRangeSeparator} ${resultsEnd} of ${totalResults} ${resultsLabel}`;
   };
 
   const filterRows = function (query) {
@@ -45,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   searchInputs.forEach(input => {
     input.addEventListener('input', function () {
-      const query = this.value.toLowerCase();
+      const query = this.value.trim().toLowerCase();
 
       searchInputs.forEach(otherInput => {
         if (otherInput !== this) {

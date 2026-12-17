@@ -28,8 +28,15 @@ export class CheckboxFilter extends Component {
 
     this.$form = this.$root.closest('form') || this.$root.closest('fieldset') || document.body
     this.$checkboxItems = this.$form.querySelectorAll('.nhsuk-checkboxes__item')
+    this.$resultCount = this.$form.querySelector('[data-checkbox-filter-result-count]')
+    this.$scrollableContainer = this.$form.querySelector('.app-scrollable-container')
 
     this.$root.addEventListener('input', () => this.filter())
+    this.$root.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault()
+      }
+    })
   }
 
   /**
@@ -38,6 +45,7 @@ export class CheckboxFilter extends Component {
   filter() {
     const searchTerm = this.$root.value.toLowerCase().trim().replace(/[.()]/g, '')
     const searchWords = searchTerm.split(/\s+/).filter(word => word.length > 0)
+    let visibleItems = 0
 
     this.$checkboxItems.forEach(($item) => {
       const $label = $item.querySelector('.nhsuk-checkboxes__label')
@@ -57,9 +65,19 @@ export class CheckboxFilter extends Component {
       // Show only if matches search term
       if (matches) {
         $item.removeAttribute('hidden')
+        visibleItems++
       } else {
         $item.setAttribute('hidden', '')
       }
     })
+
+    if (this.$resultCount) {
+      this.$resultCount.textContent =
+        visibleItems === 1 ? '1 result' : `${visibleItems} results`
+    }
+
+    if (this.$scrollableContainer) {
+      this.$scrollableContainer.toggleAttribute('hidden', visibleItems === 0 && searchWords.length > 0)
+    }
   }
 }

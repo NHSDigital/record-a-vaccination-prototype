@@ -13,6 +13,23 @@
 {% block content %}
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-three-quarters">
+
+      {% if error and error.code == 'required' %}
+        {% set pharmacySelectionErrorMessage = 'Select an organisation' %}
+      {% endif %}
+
+      {% if pharmacySelectionErrorMessage %}
+        {{ errorSummary({
+          titleText: "There is a problem",
+          errorList: [
+            {
+              text: pharmacySelectionErrorMessage,
+              href: "#addToPharmacyIds"
+            }
+          ]
+        }) }}
+      {% endif %}
+
       <form action="/pharmacies/users/{{ user.id }}/add-to-select-pharmacies-check" method="post">
 
       {% set items = [] %}
@@ -26,10 +43,34 @@
 
       {% call fieldset({
         legend: {
-          text: "Which pharmacies would you like to add " + user.firstName + " " + user.lastName + " to?",
+          heading: "Which pharmacies would you like to add " + user.firstName + " " + user.lastName + " to?",
           size: "l"
         }
       }) %}
+
+        {% if (pharmacies | length) > 1 %}
+          {{ checkboxes({
+            idPrefix: "add-to-pharmacy-select-all",
+            name: "addToPharmacyIds",
+            values: data.addToPharmacyIds,
+            formGroup: {
+              classes: "nhsuk-u-margin-bottom-4"
+            },
+            items: [
+              {
+                text: "All " + (pharmacies | length) + " pharmacies",
+                value: "",
+                attributes: {
+                  "data-module": "app-checkbox-select-all",
+                  "data-select-all": "true"
+                }
+              },
+              {
+                divider: "or"
+              }
+            ]
+          }) }}
+        {% endif %}
 
         {% if (pharmacies | length) > 10 %}
           {{ input({
@@ -41,19 +82,24 @@
             },
             classes: "nhsuk-input--width-20",
             attributes: {
-              "data-module": "app-checkbox-filter"
+              "data-module": "app-checkbox-filter",
+              "aria-describedby": "results-count"
             },
             formGroup: {
-              classes: "nhsuk-u-margin-bottom-4"
+              classes: "nhsuk-u-margin-bottom-2"
             }
           }) }}
+          <p class="nhsuk-body" role="status" aria-live="polite" data-checkbox-filter-result-count id="results-count">{{ pharmacies | length }} {{ "result" if (pharmacies | length) == 1 else "results" }}</p>
         {% endif %}
 
-        <div class="app-scrollable-container">
+        <div {% if (pharmacies | length) > 10 %}class="app-scrollable-container"{% endif %}>
           {{ checkboxes({
             id: "pharmacy-ids",
             name: "addToPharmacyIds",
             values: data.addToPharmacyIds,
+            errorMessage: {
+              text: pharmacySelectionErrorMessage
+            } if pharmacySelectionErrorMessage,
             items: items
           }) }}
         </div>

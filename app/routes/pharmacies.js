@@ -285,6 +285,8 @@ module.exports = router => {
   router.get('/pharmacies/users',(req, res) => {
     const data = req.session.data
     const companyId = res.locals.currentOrganisation.id
+    const perPage = 20
+    const requestedPage = parseInt(req.query.page, 10) || 1
     const deactivatedGroupAdminId = req.query.deactivatedGroupAdminId
     const deactivatedUserId = req.query.deactivatedUserId
     const deactivatedFromPharmacyId = req.query.deactivatedFromPharmacyId
@@ -336,16 +338,73 @@ module.exports = router => {
       })
     })
 
+    const totalUsers = users.length
+    const activeTab = totalUsers === 0 || req.query.tab === 'admin' ? 'admin' : 'individual'
+    const pharmacySearch = String(req.query.pharmacySearch || '').trim()
+
+    if (pharmacySearch) {
+      const searchTerm = pharmacySearch.toLowerCase()
+      users = users.filter((user) => {
+        return `${user.firstName} ${user.lastName}`.toLowerCase().includes(searchTerm)
+      })
+    }
+
+    const totalResults = users.length
+    const totalPages = Math.max(1, Math.ceil(totalResults / perPage))
+    const page = Math.min(Math.max(requestedPage, 1), totalPages)
+    const indexStartFrom = (page - 1) * perPage
+    const usersOnPage = users.slice(indexStartFrom, indexStartFrom + perPage)
+    const resultsStart = totalResults > 0 ? indexStartFrom + 1 : 0
+    const resultsEnd = resultsStart + usersOnPage.length - 1
+    const userPageUrl = (pageNumber) => {
+      const query = new URLSearchParams({tab: 'individual', page: String(pageNumber)})
+      if (pharmacySearch) {
+        query.set('pharmacySearch', pharmacySearch)
+      }
+      return `/pharmacies/users?${query.toString()}`
+    }
+    const paginationItems = []
+    let lastPageAdded = 0
+
+    for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) {
+      if (pageNumber === 1 || pageNumber === totalPages || Math.abs(pageNumber - page) <= 1) {
+        if (lastPageAdded && pageNumber - lastPageAdded > 1) {
+          paginationItems.push({ellipsis: true})
+        }
+
+        paginationItems.push({
+          number: pageNumber,
+          href: userPageUrl(pageNumber),
+          current: pageNumber === page
+        })
+        lastPageAdded = pageNumber
+      }
+    }
+
+    const previousPageUrl = page > 1 ? userPageUrl(page - 1) : undefined
+    const nextPageUrl = page < totalPages ? userPageUrl(page + 1) : undefined
     const userPharmacyCounts = {}
 
-    for (const user of users) {
+    for (const user of usersOnPage) {
       userPharmacyCounts[user.id] = (user.organisations || []).filter((organisation) => {
         return pharmacyIds.includes(organisation.id) && organisation.status !== 'Deactivated'
       }).length
     }
 
     res.render('pharmacies/users/index', {
-      users,
+      activeTab,
+      users: usersOnPage,
+      totalUsers,
+      totalResults,
+      pharmacySearch,
+      page,
+      perPage,
+      totalPages,
+      resultsStart,
+      resultsEnd,
+      paginationItems,
+      previousPageUrl,
+      nextPageUrl,
       groupAdministrators,
       deactivatedGroupAdmin,
       deactivatedUser,
@@ -399,7 +458,7 @@ module.exports = router => {
 
     groupRole.status = 'Deactivated'
 
-    res.redirect(`/pharmacies/users?deactivatedGroupAdminId=${user.id}`)
+    res.redirect(`/pharmacies/users?tab=admin&deactivatedGroupAdminId=${user.id}`)
   })
 
   router.get('/pharmacies/users/new',(req, res) => {
@@ -466,6 +525,27 @@ module.exports = router => {
     })
   })
 
+  router.post('/pharmacies/users/new-select-pharmacies-check', (req, res) => {
+    const data = req.session.data
+    const pharmacyIds = data.pharmacyIds
+      ? (Array.isArray(data.pharmacyIds) ? data.pharmacyIds : [data.pharmacyIds])
+      : []
+
+    if (pharmacyIds.length === 0) {
+      const companyId = res.locals.currentOrganisation.id
+      const pharmacies = data.organisations.filter((organisation) => organisation.companyId === companyId)
+
+      return res.render('pharmacies/users/new-select-pharmacies', {
+        pharmacies,
+        error: {
+          code: 'required'
+        }
+      })
+    }
+
+    res.redirect('/pharmacies/users/new-permission-level')
+  })
+
   router.get('/pharmacies/users/new-select-pharmacies-check',(req, res) => {
     const data = req.session.data
     const pharmacyIds = data.pharmacyIds || []
@@ -474,17 +554,7 @@ module.exports = router => {
       return res.redirect('/pharmacies/users/new-select-pharmacies')
     }
 
-    if (pharmacyIds.length === 1) {
-      return res.redirect('/pharmacies/users/new-permission-level')
-    }
-
-    // Get pharmacies selected on previous page
-    const pharmacies = data.organisations.filter((organisation) => pharmacyIds.includes(organisation.id))
-
-
-    res.render('pharmacies/users/new-select-pharmacies-check', {
-      pharmacies
-    })
+    res.redirect('/pharmacies/users/new-permission-level')
   })
 
   router.get('/pharmacies/users/new-select-pharmacies-check/remove/:pharmacyId', (req, res) => {
@@ -1109,10 +1179,36 @@ module.exports = router => {
     })
   })
 
+  router.post('/pharmacies/users/:id/add-to-select-pharmacies-check', (req, res) => {
+    const data = req.session.data
+    const userId = req.params.id
+    const selectedPharmacyIds = data.addToPharmacyIds
+      ? (Array.isArray(data.addToPharmacyIds) ? data.addToPharmacyIds : [data.addToPharmacyIds])
+      : []
+
+    if (selectedPharmacyIds.length === 0) {
+      const user = data.users.find(user => user.id === userId)
+      const companyId = res.locals.currentOrganisation.id
+      const pharmacyIdsThatUserAlreadyHasAccessTo = user.organisations.map(organisation => organisation.id)
+      const pharmacies = data.organisations.filter((organisation) =>
+        organisation.companyId === companyId && !pharmacyIdsThatUserAlreadyHasAccessTo.includes(organisation.id)
+      )
+
+      return res.render('pharmacies/users/add-to', {
+        user,
+        pharmacies,
+        error: {
+          code: 'required'
+        }
+      })
+    }
+
+    res.redirect(`/pharmacies/users/${userId}/add-to-permission-level`)
+  })
+
   router.get('/pharmacies/users/:id/add-to-select-pharmacies-check', (req, res) => {
     const data = req.session.data
     const userId = req.params.id
-    const user = data.users.find(user => user.id === userId)
 
     const selectedPharmacyIds = data.addToPharmacyIds
       ? (Array.isArray(data.addToPharmacyIds) ? data.addToPharmacyIds : [data.addToPharmacyIds])
@@ -1122,16 +1218,7 @@ module.exports = router => {
       return res.redirect(`/pharmacies/users/${userId}/add-to`)
     }
 
-    if (selectedPharmacyIds.length === 1) {
-      return res.redirect(`/pharmacies/users/${userId}/add-to-permission-level`)
-    }
-
-    const pharmacies = data.organisations.filter((organisation) => selectedPharmacyIds.includes(organisation.id))
-
-    res.render('pharmacies/users/add-to-select-pharmacies-check', {
-      user,
-      pharmacies
-    })
+    res.redirect(`/pharmacies/users/${userId}/add-to-permission-level`)
   })
 
   router.get('/pharmacies/users/:id/add-to-select-pharmacies-check/remove/:pharmacyId', (req, res) => {
@@ -1427,6 +1514,8 @@ module.exports = router => {
   router.get('/pharmacies/users/:id',(req, res) => {
     const data = req.session.data
     const id = req.params.id
+    const perPage = 20
+    const requestedPage = parseInt(req.query.page, 10) || 1
     const user = data.users.find((user) => user.id === id)
     const companyId = res.locals.currentOrganisation.id
 
@@ -1455,6 +1544,10 @@ module.exports = router => {
     }
 
     const totalPharmaciesAtOrganisation = data.organisations.filter(organisation => organisation.companyId === companyId).length
+    const userOrganisationIds = (user.organisations || []).map(organisation => organisation.id)
+    const hasPharmaciesAvailableToAdd = data.organisations.some((organisation) =>
+      organisation.companyId === companyId && !userOrganisationIds.includes(organisation.id)
+    )
 
     const pharmacyRoles = (user.organisations || [])
       .filter((role) => role.permissionLevel !== 'Group administrator')
@@ -1469,15 +1562,47 @@ module.exports = router => {
       })
       .filter((role) => role.pharmacy && role.pharmacy.companyId === companyId)
 
+    const totalPages = Math.max(1, Math.ceil(pharmacyRoles.length / perPage))
+    const page = Math.min(Math.max(requestedPage, 1), totalPages)
+    const indexStartFrom = (page - 1) * perPage
+    const pharmacyRolesOnPage = pharmacyRoles.slice(indexStartFrom, indexStartFrom + perPage)
+    const userPageUrl = (pageNumber) => `/pharmacies/users/${id}?page=${pageNumber}`
+    const paginationItems = []
+    let lastPageAdded = 0
+
+    for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) {
+      if (pageNumber === 1 || pageNumber === totalPages || Math.abs(pageNumber - page) <= 1) {
+        if (lastPageAdded && pageNumber - lastPageAdded > 1) {
+          paginationItems.push({ellipsis: true})
+        }
+
+        paginationItems.push({
+          number: pageNumber,
+          href: userPageUrl(pageNumber),
+          current: pageNumber === page
+        })
+        lastPageAdded = pageNumber
+      }
+    }
+
+    const previousPageUrl = page > 1 ? userPageUrl(page - 1) : undefined
+    const nextPageUrl = page < totalPages ? userPageUrl(page + 1) : undefined
+
     res.render('pharmacies/users/manage-ind-user', {
       user,
-      pharmacyRoles,
+      pharmacyRoles: pharmacyRolesOnPage,
+      page,
+      totalPages,
+      paginationItems,
+      previousPageUrl,
+      nextPageUrl,
       addedToPharmacy,
       addedToPharmacies,
       deactivatedFromPharmacy,
       deactivatedFromAllPharmacies,
       deactivatedFromAllCount,
-      totalPharmaciesAtOrganisation
+      totalPharmaciesAtOrganisation,
+      hasPharmaciesAvailableToAdd
     })
   })
 

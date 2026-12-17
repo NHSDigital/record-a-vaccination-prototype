@@ -1,6 +1,7 @@
 // ES6 or Vanilla JavaScript
 import {
-  createAll
+  createAll,
+  Table
 } from 'nhsuk-frontend'
 
 import { AddAnother } from './add-another.js'
@@ -13,6 +14,7 @@ import './vaccine-site-filter.js'
 
 // Initiate NHS.UK frontend components on page load
 document.addEventListener('DOMContentLoaded', () => {
+  createAll(Table)
   createAll(AddAnother)
   createAll(Autocomplete)
   createAll(CheckboxFilter)

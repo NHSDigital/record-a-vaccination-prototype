@@ -12,6 +12,22 @@
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-three-quarters">
 
+      {% if error and error.code == 'required' %}
+        {% set pharmacySelectionErrorMessage = 'Select an organisation' %}
+      {% endif %}
+
+      {% if pharmacySelectionErrorMessage %}
+        {{ errorSummary({
+          titleText: "There is a problem",
+          errorList: [
+            {
+              text: pharmacySelectionErrorMessage,
+              href: "#pharmacyIds"
+            }
+          ]
+        }) }}
+      {% endif %}
+
       <h1 class="nhsuk-heading-l">Which pharmacies would you like to add {{ data.firstName }} {{ data.lastName }} to?</h1>
 
 
@@ -34,27 +50,58 @@
           }
         }) %}
 
-          {{ input({
-            id: "pharmacy-search",
-            name: "pharmacySearch",
-            type: "search",
-            label: {
-              text: "Search"
-            },
-            classes: "nhsuk-input--width-20",
-            attributes: {
-              "data-module": "app-checkbox-filter"
-            },
-            formGroup: {
-              classes: "nhsuk-u-margin-bottom-4"
-            }
-          }) }}
+          {% if (pharmacies | length) > 1 %}
+            {{ checkboxes({
+              idPrefix: "new-select-pharmacies-select-all",
+              name: "pharmacyIds",
+              values: data.pharmacyIds,
+              formGroup: {
+                classes: "nhsuk-u-margin-bottom-4"
+              },
+              items: [
+                {
+                  text: "All " + (pharmacies | length) + " pharmacies",
+                  value: "",
+                  attributes: {
+                    "data-module": "app-checkbox-select-all",
+                    "data-select-all": "true"
+                  }
+                },
+                {
+                  divider: "or"
+                }
+              ]
+            }) }}
+          {% endif %}
 
-          <div class="app-scrollable-container">
+          {% if (pharmacies | length) > 10 %}
+            {{ input({
+              id: "pharmacy-search",
+              name: "pharmacySearch",
+              type: "search",
+              label: {
+                text: "Search"
+              },
+              classes: "nhsuk-input--width-20",
+              attributes: {
+                "data-module": "app-checkbox-filter",
+                "aria-describedby": "results-count"
+              },
+              formGroup: {
+                classes: "nhsuk-u-margin-bottom-2"
+              }
+            }) }}
+            <p class="nhsuk-body" role="status" aria-live="polite" data-checkbox-filter-result-count id="results-count">{{ pharmacies | length }} {{ "result" if (pharmacies | length) == 1 else "results" }}</p>
+          {% endif %}
+
+          <div {% if (pharmacies | length) > 10 %}class="app-scrollable-container"{% endif %}>
             {{ checkboxes({
               id: "pharmacy-ids",
               name: "pharmacyIds",
               values: data.pharmacyIds,
+              errorMessage: {
+                text: pharmacySelectionErrorMessage
+              } if pharmacySelectionErrorMessage,
               items: items
             }) }}
           </div>
