@@ -608,6 +608,7 @@ module.exports = (router) => {
     data.currentOrganisationId = 'P0191N'
     setAppointmentsInterfaceForUserOrganisations(data, data.currentUserId, false)
     setupBatchesForOrg(data, 'P0191N')
+    addRandomUsers(data, 'FA424', 16)
     res.redirect(getDefaultLandingPath(data, data.currentOrganisationId))
   })
 

@@ -2,6 +2,9 @@
 
 {% set currentSection = "pharmacies-users" %}
 {% set pageName = user.firstName + " " + user.lastName %}
+{% if totalPages > 1 %}
+  {% set pageName = pageName + " (page " + page + " of " + totalPages + ")" %}
+{% endif %}
 
 {% block beforeContent %}
   {{ backLink({
@@ -22,7 +25,11 @@
           <h3 class="nhsuk-notification-banner__heading">
             User updated
           </h3>
+          {% if  (addedToPharmacies | length) > 5 %}
+            <p>{{ user.firstName }} {{ user.lastName }} has been added to {{ addedToPharmacies | length }} pharmacies.
+          {% else %}
           <p>{{ user.firstName }} {{ user.lastName }} has been added to {{ addedToPharmaciesWithOds | formatList }}.</p>
+          {% endif %}
         {% endset %}
 
         {{ notificationBanner({
@@ -94,50 +101,84 @@
       <h2 class="nhsuk-heading-m">Access and permission levels</h2>
 
       {% if pharmacyRoles and (pharmacyRoles | length) > 0 %}
-        <table class="nhsuk-table">
-          <thead class="nhsuk-table__head">
-            <tr class="nhsuk-table__row">
-              <th class="nhsuk-table__header" scope="col">Pharmacy</th>
-              <th class="nhsuk-table__header" scope="col">Permission level</th>
-              <th class="nhsuk-table__header" scope="col">Vaccinator</th>
-              <th class="nhsuk-table__header" scope="col">Status</th>
-              <th class="nhsuk-table__header" scope="col"><span class="nhsuk-u-visually-hidden">Actions</span></th>
+        <table class="nhsuk-table nhsuk-table-responsive nhsuk-table--sortable" role="table" data-module="nhsuk-table">
+          <caption class="nhsuk-u-visually-hidden">Column headers are sortable</caption>
+          <thead class="nhsuk-table__head" role="rowgroup">
+            <tr class="nhsuk-table__row" role="row">
+              <th class="nhsuk-table__header" scope="col" data-sort aria-sort="ascending">Pharmacy</th>
+              <th class="nhsuk-table__header" scope="col" data-sort>Permission level</th>
+              <th class="nhsuk-table__header" scope="col" data-sort>Vaccinator</th>
+              <th class="nhsuk-table__header" scope="col" data-sort>Status</th>
+              <th class="nhsuk-table__header" scope="col">Action</th>
             </tr>
           </thead>
-          <tbody class="nhsuk-table__body">
+          <tbody class="nhsuk-table__body" role="rowgroup">
             {% for role in pharmacyRoles %}
-              <tr class="nhsuk-table__row">
-                <td class="nhsuk-table__cell">{{ role.pharmacy.name }} ({{ role.pharmacy.id }})</td>
-                <td class="nhsuk-table__cell">{{ role.permissionLevel }}</td>
-                <td class="nhsuk-table__cell">{{ "Yes" if role.vaccinator else "No" }}</td>
-                <td class="nhsuk-table__cell">{{ role.status }}</td>
+              <tr class="nhsuk-table__row" role="row">
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Pharmacy</span>
+                  {{ role.pharmacy.name }} ({{ role.pharmacy.id }})
+                </td>
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Permission level</span>
+                  {{ role.permissionLevel }}
+                </td>
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Vaccinator</span>
+                  {{ "Yes" if role.vaccinator else "No" }}
+                </td>
+                <td class="nhsuk-table__cell">
+                  <span class="nhsuk-table-responsive__heading">Status</span>
+                  {{ role.status }}
+                </td>
                 <td class="nhsuk-table__cell" style="white-space: nowrap;">
-                  <a href="/pharmacies/{{ role.pharmacy.id }}/users/{{ user.id }}/change?from=user">Change<span class="nhsuk-u-visually-hidden"> permission level at {{ role.pharmacy.name }}</span></a>
+                  <a href="/pharmacies/{{ role.pharmacy.id }}">View <span class="nhsuk-u-visually-hidden">{{ role.pharmacy.name }} ({{ role.pharmacy.id }})</span></a>
+                  {# <a href="/pharmacies/{{ role.pharmacy.id }}/users/{{ user.id }}/change?from=user">Change<span class="nhsuk-u-visually-hidden"> permission level at {{ role.pharmacy.name }}</span></a>
                   {% if role.status != 'Deactivated' %}
                     &nbsp;
                     <a href="/pharmacies/{{ role.pharmacy.id }}/users/{{ user.id }}/deactivate-from-pharmacy?from=user">Deactivate<span class="nhsuk-u-visually-hidden"> from {{ role.pharmacy.name }}</span></a>
-                  {% endif %}
+                  {% endif %} #}
                 </td>
               </tr>
             {% endfor %}
           </tbody>
         </table>
 
-        <div class="nhsuk-button-group">
-          {{ button({
-            text: "Add to another pharmacy",
-            href: "/pharmacies/users/" + user.id + "/add-to",
-            classes: "nhsuk-button--secondary"
+        {% if totalPages > 1 %}
+          {{ pagination({
+            previous: {
+              href: previousPageUrl
+            } if previousPageUrl,
+            next: {
+              href: nextPageUrl
+            } if nextPageUrl,
+            items: paginationItems
           }) }}
+        {% endif %}
+
+        <div class="nhsuk-button-group">
+          {% if hasPharmaciesAvailableToAdd %}
+            {{ button({
+              text: "Add to another pharmacy",
+              href: "/pharmacies/users/" + user.id + "/add-to",
+              classes: "nhsuk-button--secondary"
+            }) }}
+          {% endif %}
+
+          <a href="/pharmacies/users/{{ user.id }}/deactivate-from-all-pharmacies" class="nhsuk-link">Deactivate from all pharmacies</a>
         </div>
+
+
       {% else %}
         <p>This user is not currently added to any individual pharmacies.</p>
 
-        {{ button({
-          text: "Add to a pharmacy",
-          href: "/pharmacies/users/" + user.id + "/add-to",
-          classes: "nhsuk-button--secondary"
-        }) }}
+        {% if hasPharmaciesAvailableToAdd %}
+          {{ button({
+            text: "Add to a pharmacy",
+            href: "/pharmacies/users/" + user.id + "/add-to",
+            classes: "nhsuk-button--secondary"
+          }) }}
+        {% endif %}
       {% endif %}
     </div>
   </div>

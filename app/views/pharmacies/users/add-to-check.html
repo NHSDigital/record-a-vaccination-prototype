@@ -22,11 +22,15 @@
       </h1>
 
       {% set pharmaciesHtml %}
-        <ul class="nhsuk-list">
-          {% for pharmacy in pharmacies %}
-            <li>{{ pharmacy.name }} ({{ pharmacy.id }})</li>
-          {% endfor %}
-        </ul>
+        {% if (pharmacies | length) > 10 %}
+          {{ pharmacies | length }} pharmacies selected
+        {% else %}
+          <ul class="nhsuk-list">
+            {% for pharmacy in pharmacies %}
+              <li>{{ pharmacy.name }} ({{ pharmacy.id }})</li>
+            {% endfor %}
+           </ul>
+        {% endif %}
       {% endset %}
 
       {{ summaryList({
